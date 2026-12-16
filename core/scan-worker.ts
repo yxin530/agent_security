@@ -10,10 +10,11 @@ interface WorkerInput { rules: Rule[]; files: WorkerFile[]; }
 function run(input: WorkerInput): void {
   const compiled = new Map(input.rules.map(rule => [rule.id, compileConditions(rule)]));
   const filePatterns = new Map(input.rules.map(rule => [rule.id, (rule.detection.file_patterns ?? []).map(pattern => compileGlob(pattern))]));
+  let pendingScanned = 0;
   for (const file of input.files) {
     let content: string;
     try { content = fs.readFileSync(file.fullPath, 'utf8'); }
-    catch { parentPort?.postMessage({ scannedFiles: 0, findings: [] }); continue; }
+    catch { continue; }
     const lines = content.split(/\r?\n/);
     const findings: Finding[] = [];
     let applicable = false;
@@ -33,7 +34,14 @@ function run(input: WorkerInput): void {
         });
       }
     }
-    parentPort?.postMessage({ scannedFiles: applicable ? 1 : 0, findings });
+    if (applicable) pendingScanned++;
+    if (findings.length > 0 || pendingScanned >= 100) {
+      parentPort?.postMessage({ scannedFiles: pendingScanned, findings });
+      pendingScanned = 0;
+    }
+  }
+  if (pendingScanned > 0) {
+    parentPort?.postMessage({ scannedFiles: pendingScanned, findings: [] });
   }
   parentPort?.postMessage({ done: true });
 }

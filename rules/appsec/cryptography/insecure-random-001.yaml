@@ -16,9 +16,11 @@ detection:
   scope: line
   logic: AND
   conditions:
-    - pattern: (?=.*(?:token|session|secret|nonce|salt|csrf|key))(?=.*Math\.random\(\))
+    - pattern: Math\.random\(\)
+      description: Use of non-cryptographic Math.random()
+    - pattern: (?:token|session|secret|nonce|salt|csrf|key)
       flags: i
-      description: Math.random() used to generate a security-sensitive value
+      description: Security-sensitive variable or identifier on the same line
 description: |
   Detects the use of `Math.random()` to generate values for variables whose names suggest they are security-sensitive (e.g., token, session, secret, nonce, salt, csrf, key). `Math.random()` is not a cryptographically secure pseudo-random number generator (CSPRNG) and its outputs can be predicted, making it completely unsuitable for security purposes.
 remediation: Use crypto.randomBytes() in Node.js or window.crypto.getRandomValues() in the browser instead of Math.random() for any security-sensitive values.

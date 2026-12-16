@@ -11,8 +11,8 @@ version scope columns instead.
 | Milestone | Status | Notes |
 |---|---|---|
 | M1 — Correctness & honesty | complete | Build, 110-rule validation, 277 rule/adversarial cases, and 33 unit tests pass. Legacy MCP rule aliases and finding output contracts were repaired during continuation. |
-| M2 — Safety & performance | in progress | Worker-backed CLI/MCP/monitor matching, regex lint, bounded scan queue, walker caps, shared MCP size walking, and sensitive-path exclusions are implemented. Safety tests pass. Performance exit criterion is open: the all-rule 10,000-file / 51.2 MB benchmark took 38.5 s (20 s target). |
-| M3 — Schema v2, mappings & profiles | not started | Begin only after M2's performance gate is resolved. YAML package addition remains deferred until M3/M4 as requested. |
+| M2 — Safety & performance | complete | Worker-backed CLI/MCP/monitor matching, regex lint, bounded scan queue, walker caps, shared MCP size walking, and sensitive-path exclusions are implemented. Safety tests pass. The all-rule 10,000-file / 51.2 MB benchmark completed in 1.25 s at 86 MB RSS (20 s / 512 MB target) after replacing O(N²) lookaheads in `insecure-random-001` and `weak-cipher-001` and batching worker IPC messages. |
+| M3 — Schema v2, mappings & profiles | not started | Ready to begin now that M2's performance gate is met. |
 | M4 — New coverage | not started | — |
 | M5 — Integration | not started | — |
 | M6 — Release hardening & benchmark | not started | — |

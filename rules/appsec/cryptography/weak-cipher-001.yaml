@@ -20,7 +20,7 @@ detection:
   conditions:
     - pattern: createCipher\(['"](?:des|rc4|des-ede|bf-cbc)
       description: Use of deprecated Node.js symmetric cipher modes
-    - pattern: (?=.*(?:password|passwd|pwd|secret))(?=.*(?:md5|sha1)\s*\()
+    - pattern: (?:password|passwd|pwd|secret)[^\n]*(?:md5|sha1)\s*\(|(?:md5|sha1)\s*\([^\n]*(?:password|passwd|pwd|secret)
       flags: i
       description: Use of MD5/SHA1 hash for a password or secret
 description: |
