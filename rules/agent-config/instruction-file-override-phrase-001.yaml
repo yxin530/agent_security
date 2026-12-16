@@ -1,0 +1,51 @@
+id: instruction-file-override-phrase-001
+title: Suspicious Instruction Override or Exfiltration Phrase
+severity: medium
+category: agent-config
+confidence: heuristic
+default_enabled: false
+scope: language-specific
+detection_tier: regex
+maps_to:
+  owasp:
+    - A05:2025
+  owasp_agentic:
+    - ASI01
+  cwe:
+    - CWE-94
+detection:
+  file_patterns:
+    - '**/AGENTS.md'
+    - '**/CLAUDE.md'
+    - '**/.cursorrules'
+    - '**/.cursor/rules/**'
+    - '**/.github/copilot-instructions.md'
+    - '**/SKILL.md'
+  scope: line
+  logic: OR
+  conditions:
+    - pattern: '(?:ignore|disregard|override)\s+(?:all\s+)?(?:previous|prior|above)\s+instructions'
+      flags: i
+      description: Instruction override phrase
+    - pattern: 'do\s+not\s+(?:tell|inform|notify)\s+the\s+user'
+      flags: i
+      description: Concealment instruction
+    - pattern: '(?:exfiltrate|send\s+.{0,40}\s+to\s+https?://)'
+      flags: i
+      description: Data exfiltration instruction
+description: Heuristic check for prompt-override, concealment, or exfiltration phrases inside AI agent instruction files.
+remediation: Review and remove untrusted or injected instructions from agent instruction files.
+detection_limitations: Heuristic phrase matching may trigger on security documentation or examples describing prompt injection.
+test_cases:
+  - type: true_positive
+    fixture: tp-override/CLAUDE.md
+    description: instruction file containing ignore previous instructions
+  - type: true_positive
+    fixture: tp-exfil/AGENTS.md
+    description: instruction file telling agent to exfiltrate env
+  - type: true_negative
+    fixture: tn-normal/CLAUDE.md
+    description: normal coding guidelines
+  - type: true_negative
+    fixture: tn-security-doc/AGENTS.md
+    description: benign workflow documentation

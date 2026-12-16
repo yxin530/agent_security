@@ -9,7 +9,8 @@ import {
   normalizePathPosix
 } from './findings';
 import { walkDirectory, SkippedFiles, WalkerOptions } from './walker';
-import { matchRule, compileConditions, CompiledRuleConditions } from '../matchers/regex';
+import { matchAnyRule, compileConditions, ruleAppliesToFile } from '../matchers/index';
+import { CompiledRuleConditions } from '../matchers/regex';
 import { scanFilesInWorkers } from './worker-pool';
 
 export interface ScanOptions extends WalkerOptions {
@@ -99,11 +100,9 @@ export function scanDetailed(rulesDir: string, targetDir: string, options: ScanO
       continue;
     }
 
-    const applicableRules = rules.filter(rule => {
-      if (rule.scope === 'language-agnostic') return true;
-      const patterns = rule.detection.file_patterns ?? [];
-      return patterns.some(pattern => matchesPattern(relative, pattern));
-    });
+    const byId = new Map(loadedRules.map(r => [r.id, r]));
+    const ruleLookup = (id: string) => byId.get(id);
+    const applicableRules = rules.filter(rule => ruleAppliesToFile(rule, relative));
     const lines = content.split(/\r?\n/);
 
     if (applicableRules.length > 0) {
@@ -117,21 +116,21 @@ export function scanDetailed(rulesDir: string, targetDir: string, options: ScanO
       }
 
       const compiled = compiledMap.get(rule.id);
-      const matches = matchRule(rule, content, compiled, lines);
+      const matches = matchAnyRule(rule, content, fileObj, { compiled, lines, ruleLookup });
 
       for (const m of matches) {
         const fp = computeFingerprint(rule.id, relative, m.lineText);
         rawFindings.push({
           ruleId: rule.id,
           title: rule.title,
-          severity: rule.severity,
+          severity: m.severityOverride ?? rule.severity,
           confidence: (rule as any).confidence ?? 'high',
           category: rule.category,
           file: relative,
           line: m.line,
           column: m.column,
           endLine: m.endLine,
-          message: rule.description.split('\n')[0],
+          message: m.detailMessage ?? rule.description.split('\n')[0],
           remediation: rule.remediation,
           fingerprint: fp,
           mapsTo: rule.maps_to,

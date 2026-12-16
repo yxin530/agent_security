@@ -1,0 +1,38 @@
+id: npm-install-script-001
+title: npm Lifecycle Install Script
+severity: high
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-506
+detection:
+  kind: structured
+  file_patterns:
+    - '**/package.json'
+  format: json
+  select: '$.scripts["preinstall","install","postinstall"]'
+  where:
+    - value_matches: '\b(curl|wget|node\s+-e|base64|eval)\b'
+  severity_override_if_no_where: informational
+description: Detects preinstall, install, or postinstall lifecycle scripts in package.json, escalating to high when shell downloaders or inline execution are present.
+remediation: Remove unnecessary install lifecycle scripts or pin/verify dependencies and run npm ci --ignore-scripts in CI.
+detection_limitations: Evaluates package.json scripts structurally; does not inspect referenced external script files.
+test_cases:
+  - type: true_positive
+    fixture: tp-high/package.json
+    description: postinstall script executing curl
+  - type: true_positive
+    fixture: tp-info/package.json
+    description: benign postinstall script (informational)
+  - type: true_negative
+    fixture: tn-build/package.json
+    description: normal build/test scripts without lifecycle hooks
+  - type: true_negative
+    fixture: tn-nearmiss/package.json
+    description: preinstall-check custom script name

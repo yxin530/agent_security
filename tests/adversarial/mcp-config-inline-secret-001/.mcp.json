@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gl": {
+      "command": "node",
+      "env": {
+        "GL": "glpat-FAKE0000000000000000"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+id: gha-script-injection-001
+title: GitHub Actions Script Injection
+severity: high
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+    - A05:2025
+  cwe:
+    - CWE-78
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+  format: yaml
+  select: '$..steps[*].run'
+  where:
+    - value_matches: '\$\{\{\s*github\.event\.(?:issue\.(?:title|body)|pull_request\.(?:title|body|head\.ref|head\.label)|comment\.body|commits\[[^\]]+\]\.message|head_commit\.message|review\.body)'
+description: Detects attacker-controlled github.event.* expressions interpolated directly into a GitHub Actions run script.
+remediation: Pass untrusted event fields through an intermediate step env variable and quote it in shell scripts.
+detection_limitations: Covers common attacker-controlled event fields; custom workflow_dispatch inputs are not included.
+test_cases:
+  - type: true_positive
+    fixture: .github/workflows/tp-pr-title.yml
+    description: PR title interpolated directly in run
+  - type: true_positive
+    fixture: .github/workflows/tp-issue-body.yml
+    description: issue body interpolated directly in run
+  - type: true_negative
+    fixture: .github/workflows/tn-env.yml
+    description: PR title passed safely via env variable
+  - type: true_negative
+    fixture: .github/workflows/tn-sha.yml
+    description: github.sha interpolated in run

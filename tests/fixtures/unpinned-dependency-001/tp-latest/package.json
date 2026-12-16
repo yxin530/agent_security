@@ -1,0 +1,7 @@
+{
+  "name": "demo",
+  "dependencies": {
+    "lodash": "latest",
+    "debug": "*"
+  }
+}

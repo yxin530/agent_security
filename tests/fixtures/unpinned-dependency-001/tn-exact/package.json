@@ -1,0 +1,6 @@
+{
+  "name": "demo",
+  "dependencies": {
+    "zod": "3.25.76"
+  }
+}

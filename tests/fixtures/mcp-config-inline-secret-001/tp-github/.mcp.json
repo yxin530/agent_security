@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gh": {
+      "command": "node",
+      "env": {
+        "GITHUB_TOKEN": "ghp_{{FAKE:36}}"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+id: mcp-http-transport-without-auth-001
+title: MCP HTTP Transport Without Authentication
+severity: medium
+category: model-security
+confidence: heuristic
+default_enabled: false
+scope: language-specific
+detection_tier: regex
+maps_to:
+  owasp:
+    - A01:2025
+    - A07:2025
+  owasp_llm:
+    - LLM06:2025
+  owasp_agentic:
+    - ASI03
+    - ASI04
+  cwe:
+    - CWE-306
+detection:
+  file_patterns:
+    - '**/*.ts'
+    - '**/*.js'
+    - '**/*.py'
+  scope: file
+  logic: AND
+  conditions:
+    - pattern: '\b(?:StreamableHTTPServerTransport|SSEServerTransport|FastMCP)\b'
+      description: MCP HTTP/SSE transport instantiation
+    - pattern: '\b(?:authMiddleware|authProvider|authenticate|bearerAuth|verifyToken|OAuth|requireAuth)\b'
+      flags: i
+      negate: true
+      description: No authentication middleware or provider in file
+description: Heuristic check for MCP HTTP or SSE transports created without visible authentication middleware or authProvider in the same file.
+remediation: Require OAuth 2.1 or token authentication middleware and origin validation on HTTP/SSE MCP transports.
+detection_limitations: File-scoped heuristic; authentication mounted in an outer router or reverse proxy is not visible in the transport file.
+test_cases:
+  - type: true_positive
+    fixture: tp-ts.ts
+    description: StreamableHTTPServerTransport without auth
+  - type: true_positive
+    fixture: tp-py.py
+    description: FastMCP HTTP app without auth
+  - type: true_negative
+    fixture: tn-ts.ts
+    description: StreamableHTTPServerTransport with authMiddleware
+  - type: true_negative
+    fixture: tn-py.py
+    description: FastMCP with authProvider

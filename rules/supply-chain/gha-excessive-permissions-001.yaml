@@ -1,0 +1,38 @@
+id: gha-excessive-permissions-001
+title: Excessive GitHub Workflow Permissions
+severity: medium
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-250
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+  format: yaml
+  select: '$.permissions'
+  where:
+    - value_matches: 'write-all|"write"'
+description: Detects workflow-level permissions set to write-all or granting write scopes at the top level instead of per-job least privilege.
+remediation: "Set top-level permissions to contents: read and grant write scopes only on the specific job that requires them."
+detection_limitations: Evaluates top-level permissions; workflows omitting permissions entirely depend on repository defaults.
+test_cases:
+  - type: true_positive
+    fixture: .github/workflows/tp-write-all.yml
+    description: "workflow with permissions: write-all"
+  - type: true_positive
+    fixture: .github/workflows/tp-top-write.yml
+    description: "workflow with top-level packages: write"
+  - type: true_negative
+    fixture: .github/workflows/tn-read.yml
+    description: "workflow with top-level contents: read"
+  - type: true_negative
+    fixture: .github/workflows/tn-job-write.yml
+    description: workflow with read at top level and write at job level

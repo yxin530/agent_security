@@ -39,7 +39,7 @@
               "mitre_attack": { "type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$" }
             }
           },
-          "detectionTier": { "type": "string", "enum": ["regex", "context-aware", "ast"] },
+          "detectionTier": { "type": "string", "enum": ["regex", "context-aware", "structured", "ast"] },
           "source": { "type": "string", "enum": ["static", "runtime"] }
         }
       }

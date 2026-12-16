@@ -1,0 +1,42 @@
+id: gha-pull-request-target-001
+title: Dangerous pull_request_target Checkout
+severity: critical
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-829
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+  format: yaml
+  when:
+    select: '$.on'
+    where:
+      - value_matches: 'pull_request_target'
+  select: '$..with.ref'
+  where:
+    - value_matches: 'github\.event\.pull_request\.head'
+description: Detects workflows triggered by pull_request_target that check out untrusted PR head code.
+remediation: Use pull_request instead of pull_request_target, or avoid checking out github.event.pull_request.head in privileged workflows.
+detection_limitations: Checks for explicit with.ref referencing github.event.pull_request.head.
+test_cases:
+  - type: true_positive
+    fixture: .github/workflows/tp-pr-target.yml
+    description: pull_request_target checking out PR head ref
+  - type: true_positive
+    fixture: .github/workflows/tp-pr-target-sha.yml
+    description: pull_request_target checking out PR head sha
+  - type: true_negative
+    fixture: .github/workflows/tn-pr.yml
+    description: standard pull_request trigger
+  - type: true_negative
+    fixture: .github/workflows/tn-base.yml
+    description: pull_request_target without head checkout

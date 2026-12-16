@@ -1,0 +1,39 @@
+id: npm-publish-without-provenance-001
+title: npm Publish Without Provenance
+severity: medium
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-345
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+  format: yaml
+  select: '$..steps[*].run'
+  where:
+    - value_matches: '\bnpm\s+publish\b'
+    - value_not_matches: '--provenance|NPM_CONFIG_PROVENANCE'
+description: Detects npm publish steps in GitHub Actions workflows without --provenance or NPM_CONFIG_PROVENANCE.
+remediation: "Add --provenance to npm publish (with id-token: write) or configure npm trusted publishing."
+detection_limitations: Checks the step run script text; env-level NPM_CONFIG_PROVENANCE outside the run command is not checked.
+test_cases:
+  - type: true_positive
+    fixture: .github/workflows/tp-noprov.yml
+    description: npm publish without --provenance
+  - type: true_positive
+    fixture: .github/workflows/tp-access.yml
+    description: npm publish --access public without provenance
+  - type: true_negative
+    fixture: .github/workflows/tn-prov.yml
+    description: npm publish --provenance
+  - type: true_negative
+    fixture: .github/workflows/tn-build.yml
+    description: npm test and build without publish

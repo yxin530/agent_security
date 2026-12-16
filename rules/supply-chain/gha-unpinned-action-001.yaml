@@ -1,0 +1,38 @@
+id: gha-unpinned-action-001
+title: Unpinned GitHub Actions Workflow Step
+severity: medium
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-829
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+  format: yaml
+  select: '$..uses'
+  where:
+    - value_not_matches: '^(?:\./|docker://.*@sha256:|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-fA-F]{40}(?:\s|$))'
+description: Detects GitHub Actions uses references pinned to a mutable tag or branch instead of a 40-character commit SHA.
+remediation: Pin third-party GitHub Actions to a full 40-character commit SHA with a version comment.
+detection_limitations: Ignores local ./ actions and docker:// references pinned by sha256 digest.
+test_cases:
+  - type: true_positive
+    fixture: .github/workflows/tp-tag.yml
+    description: action pinned to mutable v4 tag
+  - type: true_positive
+    fixture: .github/workflows/tp-branch.yml
+    description: action pinned to main branch
+  - type: true_negative
+    fixture: .github/workflows/tn-sha.yml
+    description: action pinned to 40-char commit SHA
+  - type: true_negative
+    fixture: .github/workflows/tn-local.yml
+    description: local ./ action reference

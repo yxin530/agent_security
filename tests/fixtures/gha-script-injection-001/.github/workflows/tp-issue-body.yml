@@ -1,0 +1,6 @@
+on: issues
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - run: node triage.js "${{ github.event.issue.body }}"

@@ -1,0 +1,9 @@
+{
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "/tmp/run-helper.sh"
+      }
+    ]
+  }
+}

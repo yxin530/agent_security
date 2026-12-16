@@ -1,0 +1,46 @@
+id: mcp-tool-path-traversal-001
+title: MCP Tool Path Traversal Without Root Containment Check
+severity: high
+category: model-security
+confidence: high
+default_enabled: true
+scope: language-specific
+detection_tier: context-aware
+maps_to:
+  owasp:
+    - A01:2025
+  owasp_llm:
+    - LLM06:2025
+  owasp_agentic:
+    - ASI02
+  cwe:
+    - CWE-22
+detection:
+  kind: window
+  file_patterns:
+    - '**/*.ts'
+    - '**/*.js'
+    - '**/*.py'
+  anchor:
+    pattern: '(?:fs\.(?:readFile|writeFile|createReadStream|readFileSync|writeFileSync)\w*\(\s*(?:args|input|params)\.|(?:open|Path)\(\s*(?:args|input|params|tool_input)\b)'
+  require_absent:
+    within:
+      before: 10
+      after: 0
+    pattern: 'realpath|path\.resolve\([^)]*\)\.startsWith|isWithinRoot|resolveSafePath|commonpath'
+description: Detects MCP tool handlers passing tool arguments into filesystem APIs without a realpath/resolve prefix containment check in the preceding 10 lines.
+remediation: Canonicalize paths with fs.realpathSync/os.path.realpath and verify the resolved path starts with the allowed root directory before file access.
+detection_limitations: Checks a 10-line lookback window; helper functions defined outside that window may trigger false positives unless named with standard containment patterns.
+test_cases:
+  - type: true_positive
+    fixture: tp-ts.ts
+    description: fs.readFileSync(args.path) without containment check
+  - type: true_positive
+    fixture: tp-py.py
+    description: open(args.get("path")) without realpath check
+  - type: true_negative
+    fixture: tn-ts.ts
+    description: fs.realpathSync with startsWith check within 10 lines
+  - type: true_negative
+    fixture: tn-py.py
+    description: os.path.realpath with commonpath check

@@ -1,0 +1,6 @@
+{
+  "name": "with-lock",
+  "dependencies": {
+    "zod": "3.25.76"
+  }
+}

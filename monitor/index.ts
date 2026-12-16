@@ -22,7 +22,19 @@ export function validateRuntimeEvent(eventType: RuntimeEvent['type'], data: stri
   if (!result.success) throw new Error('invalid runtime event shape');
 }
 
-export function inspectRuntimeEventInline(rulesDir: string, event: RuntimeEvent, ruleIds?: string[]): Finding[] {
+export function redactPiiPreview(value: string): string {
+  if (value.length <= 5) return '*'.repeat(value.length);
+  const head = value.slice(0, 4);
+  const tail = value.slice(-1);
+  return `${head}${value.slice(4, -1).replace(/[A-Za-z0-9]/g, '*')}${tail}`;
+}
+
+export function inspectRuntimeEventInline(
+  rulesDir: string,
+  event: RuntimeEvent,
+  ruleIds?: string[],
+  options: { showRedacted?: boolean } = {}
+): Finding[] {
   validateRuntimeEvent(event.type, event.data);
   const resolvedRuleIds = ruleIds?.map(id => resolveRuleId(rulesDir, id));
   const findings: Finding[] = [];
@@ -60,9 +72,13 @@ export function inspectRuntimeEventInline(rulesDir: string, event: RuntimeEvent,
     if (!hit) continue;
 
     const fp = computeFingerprint(rule.id, '<runtime>', textToScan);
-    const message = rule.id === 'pii-leakage-in-output-001'
+    let message = rule.id === 'pii-leakage-in-output-001'
       ? `Detected PII patterns in LLM output: ${matchedLabels.join(', ')} (PDPA Section 9 data-integrity principle)`
       : rule.description.split('\n')[0];
+    if (rule.id === 'pii-leakage-in-output-001' && options.showRedacted) {
+      const m = textToScan.match(/\b\d{6}-\d{2}-\d{4}\b|\b\d{12}\b|(?:\+?60\s*|(?:\b0))(?:1[0-9][\s-]?\d{3,4}[\s-]?\d{4}|[3-9][\s-]?\d{3,4}[\s-]?\d{4})\b|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      if (m) message += ` [preview: ${redactPiiPreview(m[0])}]`;
+    }
     findings.push({
       ruleId: rule.id,
       title: rule.title,
@@ -88,14 +104,14 @@ export function inspectRuntimeEvent(
   rulesDir: string,
   event: RuntimeEvent,
   ruleIds?: string[],
-  options: { maxEventBytes?: number; timeoutMs?: number } = {}
+  options: { maxEventBytes?: number; timeoutMs?: number; showRedacted?: boolean } = {}
 ): Promise<Finding[]> {
   const maxEventBytes = options.maxEventBytes ?? 1_000_000;
   if (Buffer.byteLength(event.data, 'utf8') > maxEventBytes) return Promise.reject(new Error('runtime event exceeds configured size limit'));
   const timeoutMs = options.timeoutMs ?? 30_000;
   return new Promise((resolve, reject) => {
     const worker = new Worker(path.join(__dirname, 'event-worker.js'), {
-      workerData: { rulesDir, event, ruleIds }
+      workerData: { rulesDir, event, ruleIds, showRedacted: options.showRedacted }
     });
     let settled = false;
     const timer = setTimeout(() => {

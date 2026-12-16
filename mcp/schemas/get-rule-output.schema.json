@@ -15,7 +15,7 @@
         "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "informational"] },
         "category": { "type": "string" },
         "scope": { "type": "string", "enum": ["language-agnostic", "language-specific"] },
-        "detection_tier": { "type": "string", "enum": ["regex", "context-aware", "ast"] },
+        "detection_tier": { "type": "string", "enum": ["regex", "context-aware", "structured", "ast"] },
         "ai_guidance": { "type": "object" },
         "maps_to": {
           "type": "object",
@@ -34,18 +34,7 @@
         },
         "detection": {
           "type": "object",
-          "additionalProperties": false,
-          "required": ["conditions", "scope"],
-          "properties": {
-            "file_patterns": { "type": "array" },
-            "conditions": { "type": "array" },
-            "scope": { "type": "string" },
-            "logic": { "type": "string" },
-            "report": { "type": "string" },
-            "kind": { "type": "string" },
-            "exclude_patterns": { "type": "array" },
-            "entropy_check": { "type": "object" }
-          }
+          "additionalProperties": true
         },
         "description": { "type": "string" },
         "remediation": { "type": "string" },

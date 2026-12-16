@@ -266,7 +266,7 @@ function processFile(
 
   const rule = doc as Rule;
 
-  for (const [index, condition] of rule.detection.conditions.entries()) {
+  for (const [index, condition] of (rule.detection.conditions ?? []).entries()) {
     for (const issue of regexLintIssues(condition.pattern)) {
       violations.push({ filePath, fieldPath: `detection.conditions[${index}].pattern`, message: issue });
     }
@@ -296,7 +296,7 @@ function processFile(
     }
   }
 
-  const hasNegate = rule.detection.conditions.some(c => c.negate);
+  const hasNegate = (rule.detection.conditions ?? []).some(c => c.negate);
   if (rule.confidence === 'heuristic' && rule.detection.scope === 'file' && hasNegate && rule.default_enabled !== false) {
     violations.push({ filePath, fieldPath: 'default_enabled', message: 'heuristic rules with file-scope negation must set default_enabled: false' });
     return null;
@@ -323,8 +323,8 @@ function processFile(
     violations.push({ filePath, fieldPath: 'detection.file_patterns', message: 'required and non-empty for language-specific rules' });
     return null;
   }
-  if (rule.scope === 'language-agnostic' && rule.detection.file_patterns !== undefined) {
-    violations.push({ filePath, fieldPath: 'detection.file_patterns', message: 'must be omitted for language-agnostic rules' });
+  if (rule.scope === 'language-agnostic' && rule.detection.file_patterns !== undefined && (rule.detection.kind ?? 'regex') === 'regex') {
+    violations.push({ filePath, fieldPath: 'detection.file_patterns', message: 'must be omitted for language-agnostic regex rules' });
     return null;
   }
 

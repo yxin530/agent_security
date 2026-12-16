@@ -1,0 +1,40 @@
+id: missing-lockfile-001
+title: Missing Package Lockfile
+severity: medium
+category: supply-chain
+confidence: heuristic
+default_enabled: false
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-1357
+detection:
+  kind: presence
+  file_patterns:
+    - '**/package.json'
+  requires_any_sibling:
+    - package-lock.json
+    - pnpm-lock.yaml
+    - yarn.lock
+    - bun.lock
+    - bun.lockb
+  only_if:
+    structured:
+      select: '$.dependencies'
+      exists: true
+description: Detects a package.json with dependencies that lacks a sibling lockfile (package-lock.json, pnpm-lock.yaml, yarn.lock, or bun.lock).
+remediation: Commit a lockfile and install dependencies with npm ci --ignore-scripts in CI.
+detection_limitations: Checks only the immediate directory containing package.json; monorepo workspace packages may keep the lockfile at the repository root.
+test_cases:
+  - type: true_positive
+    fixture: tp-nolock/package.json
+    description: package.json with dependencies and no lockfile
+  - type: true_negative
+    fixture: tn-withlock/package.json
+    description: package.json with sibling package-lock.json
+  - type: true_negative
+    fixture: tn-nodeps/package.json
+    description: package.json without dependencies

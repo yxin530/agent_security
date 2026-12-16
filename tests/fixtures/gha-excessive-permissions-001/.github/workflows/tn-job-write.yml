@@ -1,0 +1,10 @@
+on: push
+permissions:
+  contents: read
+jobs:
+  release:
+    permissions:
+      packages: write
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm test

@@ -1,0 +1,6 @@
+{
+  "name": "no-deps",
+  "scripts": {
+    "test": "echo ok"
+  }
+}

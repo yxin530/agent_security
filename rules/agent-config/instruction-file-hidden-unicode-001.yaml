@@ -1,0 +1,51 @@
+id: instruction-file-hidden-unicode-001
+title: Hidden or Bidirectional Unicode Characters
+severity: high
+category: agent-config
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: regex
+maps_to:
+  owasp:
+    - A05:2025
+  owasp_agentic:
+    - ASI01
+    - ASI04
+  cwe:
+    - CWE-1007
+detection:
+  kind: unicode
+  classes:
+    - zero_width
+    - bidi_control
+    - tag_chars
+  allow:
+    bom_at_offset_0: true
+  severity_by_path:
+    - pattern: '{**/AGENTS.md,**/CLAUDE.md,**/.cursorrules,**/.cursor/rules/**,**/SKILL.md,**/.github/copilot-instructions.md}'
+      severity: critical
+      classes:
+        - zero_width
+        - bidi_control
+        - tag_chars
+    - pattern: '**/*'
+      severity: high
+      classes:
+        - bidi_control
+description: Detects hidden zero-width, bidirectional control, and tag Unicode characters in AI instruction files (critical) and bidi controls in source files (high).
+remediation: Remove invisible zero-width, bidi override, and Unicode tag characters from instruction and source files.
+detection_limitations: Allows UTF-8 BOM (U+FEFF) at byte offset 0; source files only flag bidirectional control characters to avoid noise on legitimate Unicode text.
+test_cases:
+  - type: true_positive
+    fixture: tp-instruction/CLAUDE.md
+    description: zero-width and tag characters in CLAUDE.md
+  - type: true_positive
+    fixture: tp-source.ts
+    description: Trojan Source bidi override in TypeScript file
+  - type: true_negative
+    fixture: tn-bom.ts
+    description: valid UTF-8 BOM at offset 0
+  - type: true_negative
+    fixture: tn-clean/CLAUDE.md
+    description: clean instruction markdown file

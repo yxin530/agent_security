@@ -1,0 +1,6 @@
+{
+  "name": "adv-nolock",
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
+}

@@ -1,0 +1,46 @@
+id: mcp-tool-command-injection-001
+title: MCP Tool Command Injection
+severity: critical
+category: model-security
+confidence: high
+default_enabled: true
+scope: language-specific
+detection_tier: regex
+maps_to:
+  owasp:
+    - A05:2025
+  owasp_llm:
+    - LLM06:2025
+  owasp_agentic:
+    - ASI02
+    - ASI05
+  cwe:
+    - CWE-78
+detection:
+  file_patterns:
+    - '**/*.ts'
+    - '**/*.js'
+    - '**/*.py'
+  scope: line
+  logic: AND
+  conditions:
+    - pattern: '\b(?:exec|execSync|os\.system)\s*\(|\b(?:spawn|spawnSync)\s*\([^)]*shell\s*:\s*true|\bsubprocess\.[a-zA-Z_]+\s*\([^)]*shell\s*=\s*True'
+      description: Shell command execution sink
+    - pattern: '\b(?:args|input|params|toolArgs|arguments)\b'
+      description: Tool argument identifier on the same line
+description: Detects MCP tool arguments passed directly into shell execution sinks (exec, execSync, spawn with shell:true, subprocess with shell=True, os.system).
+remediation: Use execFile/spawn or subprocess.run with an argument array and shell disabled, validating arguments against an allowlist.
+detection_limitations: Line-scoped pattern matching; arguments assigned to intermediate variables on earlier lines are not tracked.
+test_cases:
+  - type: true_positive
+    fixture: tp-ts.ts
+    description: execSync with args.cmd
+  - type: true_positive
+    fixture: tp-py.py
+    description: subprocess.run with shell=True and params
+  - type: true_negative
+    fixture: tn-ts.ts
+    description: execFileSync with shell disabled
+  - type: true_negative
+    fixture: tn-py.py
+    description: subprocess.run with argument list and shell=False

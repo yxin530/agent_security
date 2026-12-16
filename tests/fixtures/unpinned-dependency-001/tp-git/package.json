@@ -1,0 +1,6 @@
+{
+  "name": "demo",
+  "devDependencies": {
+    "helper": "git+https://github.com/org/repo.git"
+  }
+}

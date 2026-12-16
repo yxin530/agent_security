@@ -1,0 +1,37 @@
+id: unpinned-dependency-001
+title: Unpinned Dependency Version Specifier
+severity: medium
+category: supply-chain
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+  cwe:
+    - CWE-1104
+detection:
+  kind: structured
+  file_patterns:
+    - '**/package.json'
+  format: json
+  select: '$.["dependencies","devDependencies","optionalDependencies","peerDependencies"].*'
+  where:
+    - value_matches: '^(?:\*|latest|x)$|^(?:https?://|git\+|file:)'
+description: "Detects unpinned npm dependency specifiers (*, latest, x, HTTP/git URLs, or file: paths) in package.json."
+remediation: Pin dependencies to exact versions or verified registry ranges backed by a committed lockfile.
+detection_limitations: "Flags file: dependencies regardless of whether they are part of a monorepo workspace."
+test_cases:
+  - type: true_positive
+    fixture: tp-latest/package.json
+    description: dependency pinned to latest or wildcard
+  - type: true_positive
+    fixture: tp-git/package.json
+    description: dependency pointing to git or HTTP URL
+  - type: true_negative
+    fixture: tn-exact/package.json
+    description: exact pinned dependency version
+  - type: true_negative
+    fixture: tn-semver/package.json
+    description: standard semver range

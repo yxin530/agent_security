@@ -1,0 +1,45 @@
+id: mcp-config-auto-approve-001
+title: Over-Permissive Tool Auto-Approve in Agent Config
+severity: high
+category: agent-config
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A01:2025
+  owasp_agentic:
+    - ASI02
+    - ASI03
+  cwe:
+    - CWE-269
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.mcp.json'
+    - '**/.cursor/mcp.json'
+    - '**/.vscode/mcp.json'
+    - '**/claude_desktop_config.json'
+    - '**/.claude/settings.json'
+    - '**/.claude/settings.local.json'
+  format: jsonc
+  select: '$..["alwaysAllow","autoApprove","allowedTools"]'
+  where:
+    - value_matches: '"\*"|"(?:bash|shell|exec|terminal|write_file|edit_file|run_command|fetch|http)"'
+description: Detects wildcard or high-risk tool auto-approval (shell, file-write, or network tools) in MCP and agent configurations.
+remediation: Require explicit user confirmation for shell execution, file writes, and network requests instead of auto-approving them.
+detection_limitations: Checks known auto-approve keys in standard MCP and Claude config files.
+test_cases:
+  - type: true_positive
+    fixture: tp-wildcard/.mcp.json
+    description: alwaysAllow containing wildcard *
+  - type: true_positive
+    fixture: tp-shell/.mcp.json
+    description: autoApprove containing bash/run_command
+  - type: true_negative
+    fixture: tn-readonly/.mcp.json
+    description: autoApprove limited to read_file
+  - type: true_negative
+    fixture: tn-empty/.mcp.json
+    description: empty alwaysAllow list

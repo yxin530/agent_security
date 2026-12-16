@@ -36,12 +36,24 @@ function runCase(rule: Rule, type: 'true_positive' | 'true_negative', fixture: s
       fs.rmSync(temporaryFixtureDir, { recursive: true, force: true });
     }
   } else {
-    findings = scan(rulesDir, path.dirname(fixturePath), { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === path.basename(fixturePath));
+    const scanRoot = fixture.includes('/') ? path.join(fixturesDir, rule.id) : path.dirname(fixturePath);
+    const expectedFile = fixture.includes('/') ? fixture.split(path.sep).join('/') : path.basename(fixturePath);
+    findings = scan(rulesDir, scanRoot, { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === expectedFile);
   }
   const detected = findings.length > 0;
   const expected = type === 'true_positive';
   if (detected === expected) { passed++; console.log(`PASS ${rule.id} ${type} ${fixture}`); }
   else { failed++; console.error(`FAIL ${rule.id} ${type} ${fixture}: expected ${expected ? 'finding' : 'no finding'}`); }
+}
+
+function listFilesRecursive(dir: string, base = dir): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listFilesRecursive(full, base));
+    else if (entry.isFile()) out.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return out;
 }
 
 function runAdversarial(): void {
@@ -51,7 +63,7 @@ function runAdversarial(): void {
   for (const rule of loadRules(rulesDir)) {
     const dir = path.join(root, rule.id);
     if (!fs.existsSync(dir)) continue;
-    for (const fixture of fs.readdirSync(dir)) {
+    for (const fixture of listFilesRecursive(dir)) {
       const findings = scan(rulesDir, dir, { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === fixture);
       if (findings.length === 0) { failedAdversarial++; console.error(`FAIL adversarial ${rule.id} ${fixture}`); }
       else { passedAdversarial++; console.log(`PASS adversarial ${rule.id} ${fixture}`); }

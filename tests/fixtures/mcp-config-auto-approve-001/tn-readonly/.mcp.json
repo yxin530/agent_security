@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fs": {
+      "command": "node",
+      "autoApprove": [
+        "read_file",
+        "list_dir"
+      ]
+    }
+  }
+}

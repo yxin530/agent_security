@@ -2,6 +2,11 @@
 
 ## 0.10.0
 
+- **M4: New Coverage**:
+  - Added `window`, `structured` (JSON/JSONC + `yaml` LineCounter), `presence`, and `unicode` matchers (`matchers/`).
+  - Added 8 supply-chain rules (`SC-01`–`SC-08` under `rules/supply-chain/`), 6 agent-config & instruction-file rules (`AG-01`–`AG-06` under `rules/agent-config/`), and 3 MCP server rules (`MCPR-01`–`MCPR-03` under `rules/agent-threats/model-security/mcp-security/`).
+  - Added `tool-manifest-drift` detection (`--manifest`) and `--show-redacted` PII preview masking to the runtime monitor (`MON-04`, `MON-05`).
+
 - **M3: Schema v2, Mappings & Profiles**:
   - Updated rule schema to v2 (`default_enabled`, `maps_to.owasp_2021`, `maps_to.owasp_agentic`, `detection.kind`, `detection.exclude_patterns`, `detection.report`) and added `PROF-01`, `MAP-01`..`MAP-04` lints (`scripts/migrate-owasp-2025.js`).
   - Migrated all rules to OWASP Top 10:2025 (including SSRF → `A01:2025`, LLM error handling → `A10:2025`, supply-chain → `A03:2025`) and added OWASP Agentic Top 10 (`ASI01`–`ASI10`) mappings and `docs/frameworks/owasp-agentic-top-10.md`.

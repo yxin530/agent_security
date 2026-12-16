@@ -1,0 +1,6 @@
+{
+  "name": "adv",
+  "scripts": {
+    "preinstall": "node -e \"console.log(1)\""
+  }
+}

@@ -1,0 +1,7 @@
+on: push
+permissions:
+  id-token: write
+jobs:
+  j:
+    steps:
+      - run: echo ok

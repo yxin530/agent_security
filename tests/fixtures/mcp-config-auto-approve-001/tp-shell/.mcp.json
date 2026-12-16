@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "runner": {
+      "command": "node",
+      "autoApprove": [
+        "read_file",
+        "run_command"
+      ]
+    }
+  }
+}

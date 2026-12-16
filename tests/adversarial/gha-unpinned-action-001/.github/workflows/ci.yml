@@ -1,0 +1,5 @@
+on: push
+jobs:
+  test:
+    steps:
+      - uses: org/repo/subpath@v1.2.3

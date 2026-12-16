@@ -1,0 +1,6 @@
+on: [pull_request_target]
+jobs:
+  j:
+    steps:
+      - with:
+          ref: ${{ github.event.pull_request.head.sha }}

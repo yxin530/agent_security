@@ -12,7 +12,7 @@
     },
     "category": { "type": "string", "minLength": 1 },
     "scope": { "type": "string", "enum": ["language-agnostic", "language-specific"] },
-    "detection_tier": { "type": "string", "enum": ["regex", "context-aware", "ast"] },
+    "detection_tier": { "type": "string", "enum": ["regex", "context-aware", "structured", "ast"] },
     "ai_guidance": {
       "type": "object",
       "additionalProperties": false,
@@ -90,7 +90,6 @@
     },
     "detection": {
       "type": "object",
-        "required": ["conditions", "scope"],
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "enum": ["regex", "window", "structured", "presence", "unicode", "ast"] },
@@ -126,7 +125,20 @@
         "report": {
           "type": "string",
           "enum": ["all", "first"]
-        }
+        },
+        "anchor": { "type": "object" },
+        "require_absent": { "type": "object" },
+        "require_present": { "type": "object" },
+        "format": { "type": "string", "enum": ["json", "jsonc", "yaml", "auto"] },
+        "when": { "type": "object" },
+        "select": { "type": "string" },
+        "where": { "type": "array" },
+        "severity_override_if_no_where": { "type": "string", "enum": ["critical", "high", "medium", "low", "informational"] },
+        "requires_any_sibling": { "type": "array", "items": { "type": "string" } },
+        "only_if": { "type": "object" },
+        "classes": { "type": "array", "items": { "type": "string", "enum": ["zero_width", "bidi_control", "tag_chars"] } },
+        "allow": { "type": "object" },
+        "severity_by_path": { "type": "array" }
       }
     },
     "description": { "type": "string", "minLength": 1 },

@@ -1,0 +1,43 @@
+id: agent-hook-command-001
+title: Suspicious Agent Hook Command
+severity: high
+category: agent-config
+confidence: high
+default_enabled: true
+scope: language-agnostic
+detection_tier: structured
+maps_to:
+  owasp:
+    - A03:2025
+    - A05:2025
+  owasp_agentic:
+    - ASI04
+    - ASI05
+  cwe:
+    - CWE-78
+detection:
+  kind: structured
+  file_patterns:
+    - '**/.claude/settings.json'
+    - '**/.claude/settings.local.json'
+    - '**/.cursor/hooks.json'
+  format: jsonc
+  select: '$..command'
+  where:
+    - value_matches: '\b(?:curl|wget)\b|\|\s*(?:sh|bash)\b|/(?:tmp|var/tmp)/|/\.[^/]+/'
+description: Detects AI agent hook commands that fetch remote content, pipe to a shell, or execute from temp/hidden directories.
+remediation: Replace remote or hidden-path hook commands with reviewed, workspace-local scripts.
+detection_limitations: Inspects hook command strings in known Claude and Cursor config paths; does not inspect invoked script files.
+test_cases:
+  - type: true_positive
+    fixture: tp-curl/.claude/settings.json
+    description: Claude hook running curl piped to bash
+  - type: true_positive
+    fixture: tp-tmp/.claude/settings.json
+    description: Cursor hook executing script from /tmp
+  - type: true_negative
+    fixture: tn-lint/.claude/settings.json
+    description: safe hook running npm test
+  - type: true_negative
+    fixture: tn-prettier/.claude/settings.json
+    description: safe hook running local formatter

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "api": {
+      "url": "https://example.com",
+      "headers": {
+        "Authorization": "Bearer sk_live_{{FAKE:24}}"
+      }
+    }
+  }
+}

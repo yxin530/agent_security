@@ -1,0 +1,7 @@
+on: release
+jobs:
+  p:
+    steps:
+      - run: |
+          npm ci --ignore-scripts
+          npm publish --tag next

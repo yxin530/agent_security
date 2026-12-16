@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "s": {
+      "command": "npx",
+      "args": [
+        "some-mcp-pkg"
+      ]
+    }
+  }
+}
