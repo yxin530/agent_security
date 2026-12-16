@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { loadRules, Rule } from '../engine/loader';
+import { loadRules, resolveProfileRules, Rule } from '../engine/loader';
 import {
   Finding,
   computeFingerprint,
@@ -15,7 +15,9 @@ import { scanFilesInWorkers } from './worker-pool';
 export interface ScanOptions extends WalkerOptions {
   timeoutMs?: number;
   workers?: number;
+  profile?: string;
   enabledRules?: string[] | null;
+  excludeRules?: string[];
   now?: () => number;
 }
 
@@ -61,14 +63,11 @@ export function scanDetailed(rulesDir: string, targetDir: string, options: ScanO
   const started = now();
 
   const loadedRules = loadRules(rulesDir);
-  const aliasMap = loadAliasMap(rulesDir);
-  const resolvedEnabled = options.enabledRules
-    ? new Set(options.enabledRules.map(id => aliasMap[id] ?? id))
-    : null;
-
-  const rules = resolvedEnabled
-    ? loadedRules.filter(rule => resolvedEnabled.has(rule.id))
-    : loadedRules;
+  const rules = resolveProfileRules(rulesDir, loadedRules, {
+    profile: options.profile,
+    enabledRules: options.enabledRules,
+    excludeRules: options.excludeRules
+  }).filter(rule => rule.id !== 'pii-leakage-in-output-001' || Boolean(options.enabledRules?.includes(rule.id)));
 
   // Compile conditions once per rule
   const compiledMap = new Map<string, CompiledRuleConditions>();
@@ -168,9 +167,11 @@ export async function scanDetailedInWorkers(rulesDir: string, targetDir: string,
   }
   const started = Date.now();
   const loadedRules = loadRules(rulesDir);
-  const aliasMap = loadAliasMap(rulesDir);
-  const enabled = options.enabledRules ? new Set(options.enabledRules.map(id => aliasMap[id] ?? id)) : null;
-  const rules = enabled ? loadedRules.filter(rule => enabled.has(rule.id)) : loadedRules;
+  const rules = resolveProfileRules(rulesDir, loadedRules, {
+    profile: options.profile,
+    enabledRules: options.enabledRules,
+    excludeRules: options.excludeRules
+  }).filter(rule => rule.id !== 'pii-leakage-in-output-001' || Boolean(options.enabledRules?.includes(rule.id)));
   const { files, skippedFiles } = walkDirectory(targetDir, options);
   const totalTimeoutMs = options.timeoutMs ?? 30_000;
   const remainingMs = Math.max(0, totalTimeoutMs - (Date.now() - started));

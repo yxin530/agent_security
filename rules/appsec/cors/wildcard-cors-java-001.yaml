@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A02:2025
+  owasp_2021:
     - A05:2021
 detection:
   file_patterns:
@@ -19,9 +21,13 @@ detection:
     - pattern: allowCredentials\s*=\s*["']?true["']?
       flags: i
       description: Spring @CrossOrigin annotation allows credentials
-description: |
-  Detects Java Spring applications that set `@CrossOrigin` with both a wildcard origin (`*`) and `allowCredentials = "true"`. Browsers reject this combination per the CORS specification, but it represents a dangerous intent that may be exposed by fallback proxy logic. Either restrict the origin or disable credentials.
-remediation: Replace `origins = "*"` with specific allowed origins (e.g., `origins = "https://your-app.com"`) when `allowCredentials = "true"` is set. Never combine a wildcard origin with allowed credentials.
+description: >
+  Detects Java Spring applications that set `@CrossOrigin` with both a wildcard origin (`*`) and `allowCredentials =
+  "true"`. Browsers reject this combination per the CORS specification, but it represents a dangerous intent that may be
+  exposed by fallback proxy logic. Either restrict the origin or disable credentials.
+remediation: >-
+  Replace `origins = "*"` with specific allowed origins (e.g., `origins = "https://your-app.com"`) when
+  `allowCredentials = "true"` is set. Never combine a wildcard origin with allowed credentials.
 test_cases:
   - type: true_positive
     fixture: vulnerable.java
@@ -37,3 +43,4 @@ test_cases:
       @CrossOrigin(origins = "*")
       @GetMapping("/api")
       public String getApi() { return "data"; }
+default_enabled: true

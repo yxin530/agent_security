@@ -6,10 +6,12 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A02:2021
+    - A04:2025
   cwe:
     - CWE-327
     - CWE-328
+  owasp_2021:
+    - A02:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -23,9 +25,13 @@ detection:
     - pattern: (?:password|passwd|pwd|secret)[^\n]*(?:md5|sha1)\s*\(|(?:md5|sha1)\s*\([^\n]*(?:password|passwd|pwd|secret)
       flags: i
       description: Use of MD5/SHA1 hash for a password or secret
-description: |
-  Detects the use of deprecated symmetric ciphers (e.g., DES, RC4) or the use of weak hashing algorithms (MD5, SHA1) in the context of passwords or secrets. Note that MD5 and SHA1 are acceptable for non-security checksums, but they must not be used for password hashing or cryptographic signatures.
-remediation: Use crypto.createCipheriv() with AES-GCM for symmetric encryption, and bcrypt/argon2 for password hashing. Avoid MD5, SHA1, DES, and RC4.
+description: >
+  Detects the use of deprecated symmetric ciphers (e.g., DES, RC4) or the use of weak hashing algorithms (MD5, SHA1) in
+  the context of passwords or secrets. Note that MD5 and SHA1 are acceptable for non-security checksums, but they must
+  not be used for password hashing or cryptographic signatures.
+remediation: >-
+  Use crypto.createCipheriv() with AES-GCM for symmetric encryption, and bcrypt/argon2 for password hashing. Avoid MD5,
+  SHA1, DES, and RC4.
 ai_guidance:
   watch_for: []
   references: []
@@ -51,3 +57,4 @@ test_cases:
     description: Use of bcrypt for password
     code: |
       const hash = await bcrypt.hash(password, 10);
+default_enabled: true

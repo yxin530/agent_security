@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-agnostic
 maps_to:
   owasp:
+    - A09:2025
+  owasp_2021:
     - A09:2021
 detection:
   scope: line
@@ -25,3 +27,4 @@ test_cases:
     fixture: safe.txt
     description: Text contains no personal-data pattern
     code: contact user by internal id
+default_enabled: true

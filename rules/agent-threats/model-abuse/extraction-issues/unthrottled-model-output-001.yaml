@@ -6,10 +6,14 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A04:2021
+    - A06:2025
   owasp_llm:
     - LLM10:2025
   atlas: AML.T0043
+  owasp_2021:
+    - A04:2021
+  owasp_agentic:
+    - ASI08
 detection:
   file_patterns:
     - '**/*.js'
@@ -35,4 +39,8 @@ test_cases:
     description: Completion endpoint uses a quota
     code: app.post('/completion', quota(), (req, res) => res.json(client.complete(req.body)));
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

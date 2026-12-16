@@ -6,10 +6,12 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A02:2021
+    - A04:2025
   cwe:
     - CWE-327
     - CWE-328
+  owasp_2021:
+    - A02:2021
 detection:
   file_patterns:
     - '**/*.py'
@@ -26,15 +28,29 @@ detection:
       description: MD5/SHA1 function call for password or secret
     - pattern: cryptography\.hazmat\.primitives\.ciphers\.algorithms\.(?:TripleDES|Blowfish|ARC4|SEED)
       description: Use of deprecated cryptography library cipher algorithm
-description: |
-  Detects use of deprecated symmetric cipher algorithms (DES, RC4, Blowfish via PyCryptodome or the cryptography library) or weak hash algorithms (MD5, SHA1) for password or secret hashing in Python. False-positive surface is low for the cipher patterns; medium for MD5/SHA1 where the context (password hashing vs. checksum) matters.
-  Note that MD5 and SHA1 are acceptable for non-security checksums (file integrity, cache keys) but must not be used for password hashing or cryptographic authentication. Use bcrypt, argon2-cffi, or hashlib.pbkdf2_hmac() for password storage.
-remediation: Use AES-GCM (from cryptography.hazmat.primitives.ciphers.algorithms import AES) for symmetric encryption. Use bcrypt (pip install bcrypt) or argon2-cffi for password hashing. Never use DES, RC4, MD5, or SHA1 for security-sensitive operations.
+description: >
+  Detects use of deprecated symmetric cipher algorithms (DES, RC4, Blowfish via PyCryptodome or the cryptography
+  library) or weak hash algorithms (MD5, SHA1) for password or secret hashing in Python. False-positive surface is low
+  for the cipher patterns; medium for MD5/SHA1 where the context (password hashing vs. checksum) matters.
+
+  Note that MD5 and SHA1 are acceptable for non-security checksums (file integrity, cache keys) but must not be used for
+  password hashing or cryptographic authentication. Use bcrypt, argon2-cffi, or hashlib.pbkdf2_hmac() for password
+  storage.
+remediation: >-
+  Use AES-GCM (from cryptography.hazmat.primitives.ciphers.algorithms import AES) for symmetric encryption. Use bcrypt
+  (pip install bcrypt) or argon2-cffi for password hashing. Never use DES, RC4, MD5, or SHA1 for security-sensitive
+  operations.
 ai_guidance:
   watch_for:
-    - hashlib.md5() used for file content checksums, cache keys, or non-security integrity checks is acceptable and is a known false-positive source.
-    - hashlib.sha1() used in HMAC or TOTP contexts (hmac.new(..., hashlib.sha1)) may be acceptable depending on the security model.
-    - cryptography library's Fernet uses AES-128-CBC internally — not a concern unless you are directly specifying cipher algorithms.
+    - >-
+      hashlib.md5() used for file content checksums, cache keys, or non-security integrity checks is acceptable and is a
+      known false-positive source.
+    - >-
+      hashlib.sha1() used in HMAC or TOTP contexts (hmac.new(..., hashlib.sha1)) may be acceptable depending on the
+      security model.
+    - >-
+      cryptography library's Fernet uses AES-128-CBC internally — not a concern unless you are directly specifying
+      cipher algorithms.
   references:
     - title: OWASP Top 10:2021 A02 - Cryptographic Failures
       url: https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
@@ -56,3 +72,4 @@ test_cases:
     code: |
       import bcrypt
       hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+default_enabled: true

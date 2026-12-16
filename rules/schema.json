@@ -45,6 +45,13 @@
             "pattern": "^A\\d{2}:\\d{4}$"
           }
         },
+        "owasp_2021": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^A\\d{2}:2021$"
+          }
+        },
         "pdpa": {
           "type": "string",
           "pattern": "^Section\\s+\\d+"
@@ -55,6 +62,17 @@
             "type": "string",
             "pattern": "^LLM\\d{2}:20\\d{2}$"
           }
+        },
+        "owasp_agentic": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ASI(0[1-9]|10)$"
+          }
+        },
+        "owasp_agentic_na_reason": {
+          "type": "string",
+          "minLength": 1
         },
         "atlas": {
           "type": "string",
@@ -75,7 +93,9 @@
         "required": ["conditions", "scope"],
       "additionalProperties": false,
       "properties": {
+        "kind": { "type": "string", "enum": ["regex", "window", "structured", "presence", "unicode", "ast"] },
         "file_patterns": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "exclude_patterns": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "conditions": {
           "type": "array",
           "items": {
@@ -86,6 +106,7 @@
               "pattern": { "type": "string" },
               "flags": { "type": "string" },
               "negate": { "type": "boolean" },
+              "validator": { "type": "string", "enum": ["my_ic_date", "my_phone"] },
               "description": { "type": "string" }
             }
           }

@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   cwe:
     - CWE-78
+  owasp_2021:
+    - A03:2021
 detection:
   file_patterns:
     - '**/*.py'
@@ -22,14 +24,27 @@ detection:
     - pattern: shell\s*=\s*False|shlex\.split|shlex\.quote|allowedCommands|subprocess\.run\s*\(\s*\[
       negate: true
       description: No safe execution pattern found (shell=False, shlex escaping, or allowlist)
-description: |
-  Detects Python OS command execution calls (os.system, subprocess.run, subprocess.call, subprocess.Popen, subprocess.check_output) in files that also reference user-controlled input (request.args, request.form, request.json, sys.argv) without a safe execution pattern (shell=False with an argument list, shlex.quote escaping, or an allowlist). False-positive surface is medium: web handler files that run system commands with hardcoded arguments but also read from request context elsewhere may trigger this rule.
-  When shell=True is passed to subprocess functions, user input in the command string can inject shell metacharacters to execute arbitrary OS commands.
-remediation: 'Use subprocess.run() with shell=False and pass command arguments as a list: subprocess.run([''convert'', filename, ''output.pdf''], shell=False). Never use os.system() with user input. If string commands are unavoidable, use shlex.quote() on each user-supplied token.'
+description: >
+  Detects Python OS command execution calls (os.system, subprocess.run, subprocess.call, subprocess.Popen,
+  subprocess.check_output) in files that also reference user-controlled input (request.args, request.form, request.json,
+  sys.argv) without a safe execution pattern (shell=False with an argument list, shlex.quote escaping, or an allowlist).
+  False-positive surface is medium: web handler files that run system commands with hardcoded arguments but also read
+  from request context elsewhere may trigger this rule.
+
+  When shell=True is passed to subprocess functions, user input in the command string can inject shell metacharacters to
+  execute arbitrary OS commands.
+remediation: >-
+  Use subprocess.run() with shell=False and pass command arguments as a list: subprocess.run(['convert', filename,
+  'output.pdf'], shell=False). Never use os.system() with user input. If string commands are unavoidable, use
+  shlex.quote() on each user-supplied token.
 ai_guidance:
   watch_for:
-    - subprocess.run() called with shell=False and a hardcoded list (not user-controlled) is safe and may still trigger if request.args is referenced elsewhere in the file.
-    - Django, Flask, and FastAPI view functions that call system utilities with developer-controlled arguments are expected false-positive sources.
+    - >-
+      subprocess.run() called with shell=False and a hardcoded list (not user-controlled) is safe and may still trigger
+      if request.args is referenced elsewhere in the file.
+    - >-
+      Django, Flask, and FastAPI view functions that call system utilities with developer-controlled arguments are
+      expected false-positive sources.
     - os.system() has no safe mode — any user input passed to it is vulnerable regardless of escaping attempts.
   references:
     - title: OWASP Top 10:2021 A03 - Injection
@@ -65,3 +80,4 @@ test_cases:
               return 'forbidden', 403
           subprocess.run(['convert', filename, 'output.pdf'], shell=False)
           return "done"
+default_enabled: true

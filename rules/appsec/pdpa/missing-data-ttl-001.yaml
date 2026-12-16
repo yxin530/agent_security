@@ -6,8 +6,10 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A05:2021
+    - A02:2025
   pdpa: Section 11, Personal Data Protection Act 2010 (as amended)
+  owasp_2021:
+    - A05:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -24,12 +26,15 @@ detection:
       flags: i
       negate: true
       description: No retention or soft-delete mechanism found
-description: |
-  Detects ORM model definitions storing PII without a retention, TTL, or soft-delete mechanism. This flags the PDPA Retention Principle (Section 11).
+description: >
+  Detects ORM model definitions storing PII without a retention, TTL, or soft-delete mechanism. This flags the PDPA
+  Retention Principle (Section 11).
 remediation: Implement data retention policies (e.g., TTL for temporary data, or soft-delete timestamps) for PII records.
 ai_guidance:
   watch_for:
-    - Retention policies enforced at the database level (e.g., Redis TTL or SQL scheduled jobs) will not be visible in the ORM schema.
+    - >-
+      Retention policies enforced at the database level (e.g., Redis TTL or SQL scheduled jobs) will not be visible in
+      the ORM schema.
   references: []
   related_rule_ids: []
 test_cases:
@@ -48,3 +53,5 @@ test_cases:
         nric: DataTypes.STRING,
         deletedAt: DataTypes.DATE
       }, { paranoid: true });
+confidence: heuristic
+default_enabled: false

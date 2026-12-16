@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A02:2025
+  owasp_2021:
     - A05:2021
 detection:
   file_patterns:
@@ -19,9 +21,13 @@ detection:
     - pattern: credentials:\s*true
       flags: i
       description: Rack::Cors config allows credentials
-description: |
-  Detects Ruby applications (using Rack::Cors) that set both `origins '*'` and `credentials: true`. Browsers reject this combination per the CORS specification, but misconfigurations may still expose the application to cross-origin attacks if origin reflection is used. Either restrict the origin or disable credentials.
-remediation: 'Replace `origins ''*''` with specific allowed origins (e.g., `origins ''https://your-app.com''`) when `credentials: true` is set. Never combine a wildcard origin with allowed credentials.'
+description: >
+  Detects Ruby applications (using Rack::Cors) that set both `origins '*'` and `credentials: true`. Browsers reject this
+  combination per the CORS specification, but misconfigurations may still expose the application to cross-origin attacks
+  if origin reflection is used. Either restrict the origin or disable credentials.
+remediation: >-
+  Replace `origins '*'` with specific allowed origins (e.g., `origins 'https://your-app.com'`) when `credentials: true`
+  is set. Never combine a wildcard origin with allowed credentials.
 test_cases:
   - type: true_positive
     fixture: vulnerable.rb
@@ -39,3 +45,4 @@ test_cases:
         origins '*'
         resource '*', headers: :any
       end
+default_enabled: true

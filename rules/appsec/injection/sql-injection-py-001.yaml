@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   cwe:
     - CWE-89
+  owasp_2021:
+    - A03:2021
 detection:
   file_patterns:
     - '**/*.py'
@@ -24,15 +26,23 @@ detection:
     - pattern: f['"][^'"]*(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE).*\{[a-zA-Z_]\w*\}
       flags: i
       description: SQL keyword in an f-string with variable interpolation
-description: |
-  Detects raw SQL string construction in Python using concatenation (+), old-style % formatting, or f-string interpolation directly into a SQL query. All three patterns can introduce SQL injection when the interpolated value is user-controlled. Use parameterized queries or an ORM (SQLAlchemy, Django ORM) instead.
-  False-positive surface is low for f-strings and % patterns; slightly higher for + concatenation where the concatenated value may be a hardcoded constant.
-remediation: 'Use parameterized queries: cursor.execute(''SELECT * FROM users WHERE id = %s'', (user_id,)) or SQLAlchemy''s text() with bindparams. Never interpolate user input directly into SQL strings.'
+description: >
+  Detects raw SQL string construction in Python using concatenation (+), old-style % formatting, or f-string
+  interpolation directly into a SQL query. All three patterns can introduce SQL injection when the interpolated value is
+  user-controlled. Use parameterized queries or an ORM (SQLAlchemy, Django ORM) instead.
+
+  False-positive surface is low for f-strings and % patterns; slightly higher for + concatenation where the concatenated
+  value may be a hardcoded constant.
+remediation: >-
+  Use parameterized queries: cursor.execute('SELECT * FROM users WHERE id = %s', (user_id,)) or SQLAlchemy's text() with
+  bindparams. Never interpolate user input directly into SQL strings.
 ai_guidance:
   watch_for:
     - SQL built through helper functions or query builders that obscure user input from the line-level regex.
     - Django ORM (User.objects.filter()) and SQLAlchemy ORM queries are safe and will not trigger this rule.
-    - String concatenation of hardcoded SQL fragments (column names, table names defined in code) without user input may produce false positives.
+    - >-
+      String concatenation of hardcoded SQL fragments (column names, table names defined in code) without user input may
+      produce false positives.
   references:
     - title: OWASP Top 10:2021 A03 - Injection
       url: https://owasp.org/Top10/A03_2021-Injection/
@@ -52,3 +62,4 @@ test_cases:
     description: Parameterized query using %s placeholder
     code: |
       cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
+default_enabled: true

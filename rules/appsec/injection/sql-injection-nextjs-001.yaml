@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   cwe:
     - CWE-89
+  owasp_2021:
+    - A03:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -26,12 +28,20 @@ detection:
     - pattern: \?|\$\d+|parameterize|prepare|prisma\.|drizzle\.
       negate: true
       description: No parameterized query, ORM, or query builder found
-description: |
-  Detects SQL string concatenation or template literal interpolation of Next.js request input (req.body, searchParams.get(), params.*, request.json()) directly into a SQL statement without an apparent parameterized query, ORM (Prisma, Drizzle), or query builder. False-positive surface is medium: ORM usage in a separate database layer file would not appear here. This rule targets Next.js Pages Router API routes (pages/api/) and App Router route handlers (app/api/).
-remediation: Use an ORM (Prisma, Drizzle) or parameterized queries. Never interpolate Next.js request parameters directly into SQL strings.
+description: >
+  Detects SQL string concatenation or template literal interpolation of Next.js request input (req.body,
+  searchParams.get(), params.*, request.json()) directly into a SQL statement without an apparent parameterized query,
+  ORM (Prisma, Drizzle), or query builder. False-positive surface is medium: ORM usage in a separate database layer file
+  would not appear here. This rule targets Next.js Pages Router API routes (pages/api/) and App Router route handlers
+  (app/api/).
+remediation: >-
+  Use an ORM (Prisma, Drizzle) or parameterized queries. Never interpolate Next.js request parameters directly into SQL
+  strings.
 ai_guidance:
   watch_for:
-    - ORM calls (prisma.user.findMany, db.select()) in a separate database service layer are safe and will not appear in this file.
+    - >-
+      ORM calls (prisma.user.findMany, db.select()) in a separate database service layer are safe and will not appear in
+      this file.
     - Pages Router (pages/api/) and App Router (app/api/ with GET/POST exports) are both in scope.
     - searchParams.get() from Next.js App Router Server Components is also in scope as a user-controlled input source.
   references:
@@ -59,3 +69,4 @@ test_cases:
         const result = await prisma.user.findUnique({ where: { email: req.body.email } });
         res.json(result);
       }
+default_enabled: true

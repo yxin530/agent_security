@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A04:2021
+    - A06:2025
   cwe:
     - CWE-770
+  owasp_2021:
+    - A04:2021
 detection:
   file_patterns:
     - '**/*.java'
@@ -21,14 +23,26 @@ detection:
       flags: i
       negate: true
       description: No rate limiting annotation or Bucket4j/Resilience4j rate limiter found
-description: |
-  Detects Spring Boot controller methods annotated with HTTP mapping annotations (@GetMapping, @PostMapping, etc.) that have no apparent rate limiting in the same file (Resilience4j @RateLimiter, Bucket4j, or a custom throttle check). False-positive surface is high: rate limiting is often applied at the API gateway, load balancer, or a servlet filter layer — none of which would appear in the controller file.
-  Missing rate limiting on HTTP endpoints allows attackers to brute-force credentials, exhaust resources, or abuse paid API operations at no cost. This rule is a review signal — confirm whether rate limiting is enforced at the infrastructure or filter layer before treating this as a finding.
-remediation: Apply rate limiting using Resilience4j's @RateLimiter annotation on sensitive endpoints, or use Bucket4j for per-user token-bucket rate limiting. For API gateways (AWS API GW, Kong, nginx), configure rate limiting at the gateway level.
+description: >
+  Detects Spring Boot controller methods annotated with HTTP mapping annotations (@GetMapping, @PostMapping, etc.) that
+  have no apparent rate limiting in the same file (Resilience4j @RateLimiter, Bucket4j, or a custom throttle check).
+  False-positive surface is high: rate limiting is often applied at the API gateway, load balancer, or a servlet filter
+  layer — none of which would appear in the controller file.
+
+  Missing rate limiting on HTTP endpoints allows attackers to brute-force credentials, exhaust resources, or abuse paid
+  API operations at no cost. This rule is a review signal — confirm whether rate limiting is enforced at the
+  infrastructure or filter layer before treating this as a finding.
+remediation: >-
+  Apply rate limiting using Resilience4j's @RateLimiter annotation on sensitive endpoints, or use Bucket4j for per-user
+  token-bucket rate limiting. For API gateways (AWS API GW, Kong, nginx), configure rate limiting at the gateway level.
 ai_guidance:
   watch_for:
-    - Rate limiting applied at the API gateway (AWS API Gateway, Kong, nginx rate_limit_zone) or a servlet filter/interceptor will not appear in the controller file.
-    - Spring Security's authentication endpoints may be rate-limited via a dedicated AuthenticationFailureLimitingFilter.
+    - >-
+      Rate limiting applied at the API gateway (AWS API Gateway, Kong, nginx rate_limit_zone) or a servlet
+      filter/interceptor will not appear in the controller file.
+    - >-
+      Spring Security's authentication endpoints may be rate-limited via a dedicated
+      AuthenticationFailureLimitingFilter.
     - Public read-only endpoints (GET /health, GET /status) may not need rate limiting.
   references:
     - title: OWASP Top 10:2021 A04 - Insecure Design
@@ -60,3 +74,5 @@ test_cases:
               return authService.authenticate(req.email(), req.password());
           }
       }
+confidence: heuristic
+default_enabled: false

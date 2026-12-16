@@ -6,13 +6,17 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   owasp_llm:
     - LLM08:2025
     - LLM02:2025
   cwe:
     - CWE-862
     - CWE-284
+  owasp_2021:
+    - A01:2021
+  owasp_agentic:
+    - ASI03
 detection:
   file_patterns:
     - '**/*.js'
@@ -21,16 +25,21 @@ detection:
   scope: line
   logic: AND
   conditions:
-    - pattern: (vectorStore|qdrant|pinecone|weaviate|chroma|milvus|supabase|collection)\s*\.\s*(query|search|retrieve|similaritySearch|similarity_search|search_vectors|fetch)\s*\(
+    - pattern: >-
+        (vectorStore|qdrant|pinecone|weaviate|chroma|milvus|supabase|collection)\s*\.\s*(query|search|retrieve|similaritySearch|similarity_search|search_vectors|fetch)\s*\(
       flags: i
       description: Matches a vector store query or search call
     - pattern: (tenantId|tenant_id|namespace|filter|where|acl|userId|user_id|orgId|org_id)
       flags: i
       negate: true
       description: Negated — flags the line only when no tenant/namespace/filter keyword is present
-description: |
-  Detects vector store query or similarity-search calls that lack a visible tenant, namespace, ACL, or authorization filter on the same line. Without a filter, a query may return embeddings or documents belonging to other tenants, enabling cross-tenant data leakage.
-  File-scope heuristic: the rule cannot prove that a separate authorization layer enforces isolation outside the query call. A negative result only means a recognizable filter keyword is absent on the calling line.
+description: >
+  Detects vector store query or similarity-search calls that lack a visible tenant, namespace, ACL, or authorization
+  filter on the same line. Without a filter, a query may return embeddings or documents belonging to other tenants,
+  enabling cross-tenant data leakage.
+
+  File-scope heuristic: the rule cannot prove that a separate authorization layer enforces isolation outside the query
+  call. A negative result only means a recognizable filter keyword is absent on the calling line.
 remediation: |
   Add a tenant, namespace, or ACL filter to every vector query call:
     // TypeScript — Pinecone example
@@ -51,8 +60,13 @@ ai_guidance:
   related_rule_ids:
     - rag-retrieval-access-control-001
     - unsanitized-rag-write-001
-  reasoning_notes: This rule detects a missing filter keyword on the query call line. It cannot verify the completeness of the authorization model.
-detection_limitations: As a line-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if the filter is applied via a wrapper or middleware, and false positives if a separate access-control layer is already enforced outside the query call.
+  reasoning_notes: >-
+    This rule detects a missing filter keyword on the query call line. It cannot verify the completeness of the
+    authorization model.
+detection_limitations: >-
+  As a line-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if the
+  filter is applied via a wrapper or middleware, and false positives if a separate access-control layer is already
+  enforced outside the query call.
 confidence: heuristic
 test_cases:
   - type: true_positive
@@ -66,8 +80,9 @@ test_cases:
   - type: true_positive
     fixture: vulnerable.py
     description: Chroma collection query with no tenant where-clause
-    code: 'results = collection.query(query_embeddings=[embedding], n_results=5)'
+    code: results = collection.query(query_embeddings=[embedding], n_results=5)
   - type: true_negative
     fixture: safe.py
     description: Chroma collection query with tenant where-clause
     code: 'results = collection.query(query_embeddings=[embedding], where={"tenant_id": tenant_id}, n_results=5)'
+default_enabled: true

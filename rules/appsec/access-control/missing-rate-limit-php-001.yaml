@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A06:2025
+  owasp_2021:
     - A04:2021
 detection:
   file_patterns:
@@ -28,3 +30,4 @@ test_cases:
     fixture: safe.php
     description: Laravel login route with throttle
     code: Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+default_enabled: true

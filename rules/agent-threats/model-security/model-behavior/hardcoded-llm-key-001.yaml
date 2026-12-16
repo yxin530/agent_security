@@ -7,21 +7,25 @@ detection_tier: regex
 scope: language-agnostic
 maps_to:
   owasp:
-    - A07:2021
+    - A07:2025
   owasp_llm:
     - LLM02:2025
   atlas: AML.T0046
+  owasp_2021:
+    - A07:2021
+  owasp_agentic:
+    - ASI03
 detection:
   scope: line
   logic: OR
   conditions:
-    - pattern: '\b(?:sk-ant-api03-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,})\b'
+    - pattern: \b(?:sk-ant-api03-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,})\b
       description: Anthropic API key
-    - pattern: '\b(?:sk-proj-[A-Za-z0-9_-]{20,}|sk-svcacct-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,})\b'
+    - pattern: \b(?:sk-proj-[A-Za-z0-9_-]{20,}|sk-svcacct-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,})\b
       description: OpenAI API key
-    - pattern: '\bAIza[0-9A-Za-z_-]{35}\b'
+    - pattern: \bAIza[0-9A-Za-z_-]{35}\b
       description: Google AI API key
-    - pattern: '\bhf_[A-Za-z0-9]{34,}\b'
+    - pattern: \bhf_[A-Za-z0-9]{34,}\b
       description: HuggingFace access token
 description: Detects common LLM provider key prefixes in text, including client-side reachable files.
 remediation: Load provider keys from a server-side secret manager and keep them out of client bundles.
@@ -49,3 +53,4 @@ test_cases:
     code: const risk-assessment = true; const task-item = "clean";
 detection_limitations: Case-sensitive prefix match anchored to word boundary. Obfuscated strings will not be detected.
 runtime: true
+default_enabled: true

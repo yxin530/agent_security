@@ -6,10 +6,14 @@ detection_tier: regex
 scope: language-agnostic
 maps_to:
   owasp:
-    - A08:2021
+    - A08:2025
   owasp_llm:
     - LLM02:2025
   atlas: AML.T0046
+  owasp_2021:
+    - A08:2021
+  owasp_agentic:
+    - ASI05
 detection:
   scope: line
   logic: AND
@@ -18,11 +22,16 @@ detection:
       flags: i
     - pattern: (fetch|axios|http\.request|requests\.(get|post)|socket|dial)
       flags: i
-description: 'Detects a hardcoded .onion address pattern used as a target in an outbound network call. Note: This warrants investigation, not an automatic verdict of malicious C2 infrastructure, as legitimate Tor-related privacy tooling exists. It is a narrow-scope detector for hardcoded .onion targets.'
+description: >-
+  Detects a hardcoded .onion address pattern used as a target in an outbound network call. Note: This warrants
+  investigation, not an automatic verdict of malicious C2 infrastructure, as legitimate Tor-related privacy tooling
+  exists. It is a narrow-scope detector for hardcoded .onion targets.
 remediation: Review the necessity of the .onion callback. Ensure it is authorized and intended behavior.
 ai_guidance:
   watch_for:
-    - A match warrants investigation, not an automatic verdict of malicious C2 infrastructure. Verify if the application has a legitimate Tor-related privacy purpose.
+    - >-
+      A match warrants investigation, not an automatic verdict of malicious C2 infrastructure. Verify if the application
+      has a legitimate Tor-related privacy purpose.
   references:
     - title: 'MITRE ATLAS: Exfiltration via ML API'
       url: https://atlas.mitre.org/techniques/AML.T0046
@@ -37,4 +46,8 @@ test_cases:
     description: .onion in comment only
     code: // This uses a hidden service like expyuz5tatigvkfwekwpqreuzqqex.onion
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

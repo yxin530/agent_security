@@ -2,6 +2,13 @@
 
 ## 0.10.0
 
+- **M3: Schema v2, Mappings & Profiles**:
+  - Updated rule schema to v2 (`default_enabled`, `maps_to.owasp_2021`, `maps_to.owasp_agentic`, `detection.kind`, `detection.exclude_patterns`, `detection.report`) and added `PROF-01`, `MAP-01`..`MAP-04` lints (`scripts/migrate-owasp-2025.js`).
+  - Migrated all rules to OWASP Top 10:2025 (including SSRF → `A01:2025`, LLM error handling → `A10:2025`, supply-chain → `A03:2025`) and added OWASP Agentic Top 10 (`ASI01`–`ASI10`) mappings and `docs/frameworks/owasp-agentic-top-10.md`.
+  - Added `rules/profiles.json` (`default`, `strict`, `pdpa`, `agent`, `supply-chain`) and CLI `--profile`, `--rule`, `--exclude-rule` options (`PROF-02`, `PROF-04`).
+  - Generated `docs/agent-threats/coverage-status.md` from rule metadata via `npm run docs:coverage` (`MAP-05`).
+  - Moved runtime PII detection into `rules/runtime/pii-leakage-in-output-001.yaml` with named validators (`MON-03`) and exposed `runtime` in `list_rules`.
+
 - **M2: Safety & Performance**:
   - Added a regex abstraction with RE2-compatible pattern checks and nested-quantifier lint (`SAFE-01`, `SAFE-05`).
   - CLI and MCP scans now run matching in terminable workers; runtime monitor events use a worker and enforce a byte cap (`SAFE-02`..`SAFE-04`, `MCP-03`).

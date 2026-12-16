@@ -6,13 +6,17 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   owasp_llm:
     - LLM08:2025
     - LLM02:2025
   cwe:
     - CWE-862
     - CWE-285
+  owasp_2021:
+    - A01:2021
+  owasp_agentic:
+    - ASI03
 detection:
   file_patterns:
     - '**/*.js'
@@ -21,7 +25,8 @@ detection:
   scope: file
   logic: AND
   conditions:
-    - pattern: (vectorStore|qdrant|pinecone|weaviate|chroma|milvus|supabase|collection)\.(query|search|retrieve|similaritySearch|similarity_search)\s*\(
+    - pattern: >-
+        (vectorStore|qdrant|pinecone|weaviate|chroma|milvus|supabase|collection)\.(query|search|retrieve|similaritySearch|similarity_search)\s*\(
       flags: i
       description: File contains a vector retrieval call
     - pattern: (messages|prompt|context|completion|chat)\s*[\.\[\(=].*?(result|retrieved|docs|chunks|hits)
@@ -31,11 +36,16 @@ detection:
       flags: i
       negate: true
       description: Negated — no visible access-control check in the file
-description: |
-  Detects files where vector/RAG retrieval results are forwarded into a model prompt or message context without a visible authorization or access-control check. An agent that blindly passes retrieved documents to the model may expose data the requesting user is not permitted to see.
-  File-scope heuristic: the rule cannot trace data flow across module boundaries. A negative result means no recognizable authorization call was found in the same file.
-remediation: |
-  Verify that the requesting user or tenant is authorized to receive each retrieved document before including it in the model context:
+description: >
+  Detects files where vector/RAG retrieval results are forwarded into a model prompt or message context without a
+  visible authorization or access-control check. An agent that blindly passes retrieved documents to the model may
+  expose data the requesting user is not permitted to see.
+
+  File-scope heuristic: the rule cannot trace data flow across module boundaries. A negative result means no
+  recognizable authorization call was found in the same file.
+remediation: >
+  Verify that the requesting user or tenant is authorized to receive each retrieved document before including it in the
+  model context:
     // TypeScript
     const docs = await vectorStore.query({ vector: embedding, filter: { tenantId } });
     const allowed = await accessControl.filter(docs, userId);
@@ -55,7 +65,10 @@ ai_guidance:
     - vector-store-tenant-isolation-001
     - unsanitized-rag-write-001
   reasoning_notes: File-scope pattern only. Cross-module authorization layers are not visible to this rule.
-detection_limitations: As a file-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if authorization is enforced in a middleware or imported helper, and false positives if access control is enforced through mechanisms not matching the recognized keyword list.
+detection_limitations: >-
+  As a file-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if
+  authorization is enforced in a middleware or imported helper, and false positives if access control is enforced
+  through mechanisms not matching the recognized keyword list.
 confidence: heuristic
 test_cases:
   - type: true_positive
@@ -84,3 +97,4 @@ test_cases:
       results = collection.query(query_embeddings=[embedding], where={"tenant_id": tenant_id})
       allowed = accessControl.filter(results["documents"], user_id)
       response = client.chat.completions.create(messages=[{"role": "user", "content": str(allowed)}])
+default_enabled: false

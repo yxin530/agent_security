@@ -6,10 +6,12 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   cwe:
     - CWE-79
   atlas: AML.T0048
+  owasp_2021:
+    - A03:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -25,14 +27,25 @@ detection:
       flags: i
       negate: true
       description: No sanitization call found in the file
-description: |
-  Detects React components that use dangerouslySetInnerHTML without an apparent call to a sanitization library (e.g. DOMPurify.sanitize) in the same file. The false-positive surface is medium: sanitization may occur in a parent component or utility function not visible in this file.
-  dangerouslySetInnerHTML bypasses React's built-in XSS escaping and directly injects raw HTML into the DOM. Without sanitization of the HTML string, any user-controlled content passed as __html can execute arbitrary scripts. Template engines with built-in escaping or server-side rendering with pre-sanitized content are known false-positive sources.
-remediation: 'Always pass HTML through DOMPurify.sanitize() or an equivalent library before assigning it to dangerouslySetInnerHTML. Example: dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(userContent) }}'
+description: >
+  Detects React components that use dangerouslySetInnerHTML without an apparent call to a sanitization library (e.g.
+  DOMPurify.sanitize) in the same file. The false-positive surface is medium: sanitization may occur in a parent
+  component or utility function not visible in this file.
+
+  dangerouslySetInnerHTML bypasses React's built-in XSS escaping and directly injects raw HTML into the DOM. Without
+  sanitization of the HTML string, any user-controlled content passed as __html can execute arbitrary scripts. Template
+  engines with built-in escaping or server-side rendering with pre-sanitized content are known false-positive sources.
+remediation: >-
+  Always pass HTML through DOMPurify.sanitize() or an equivalent library before assigning it to dangerouslySetInnerHTML.
+  Example: dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(userContent) }}
 ai_guidance:
   watch_for:
-    - Template engines or markdown processors that auto-escape output before it reaches this prop are a known false-positive source.
-    - DOMPurify usage in a parent component or utility layer may not appear in this file but would still sanitize the content.
+    - >-
+      Template engines or markdown processors that auto-escape output before it reaches this prop are a known
+      false-positive source.
+    - >-
+      DOMPurify usage in a parent component or utility layer may not appear in this file but would still sanitize the
+      content.
     - Static string literals passed as __html (not user-controlled) are safe and may still trigger this rule.
   references:
     - title: 'React: dangerouslySetInnerHTML'
@@ -58,3 +71,4 @@ test_cases:
       function Comment({ userContent }) {
         return <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(userContent) }} />;
       }
+default_enabled: true

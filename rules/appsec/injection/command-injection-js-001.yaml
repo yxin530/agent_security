@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   cwe:
     - CWE-78
+  owasp_2021:
+    - A03:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -25,15 +27,29 @@ detection:
     - pattern: execFile\s*\([^,]+,\s*\[|shellEscape|shlex\.quote|sanitize|allowedCommands
       negate: true
       description: No safe execution pattern (execFile with array args, shell escaping, or allowlist) found
-description: |
-  Detects Node.js child_process execution calls (exec, execSync, spawn, spawnSync) used in files that also reference user-controlled input (req.query, req.body, req.params) without an apparent safe execution pattern. False-positive surface is medium: server-side scripts that run system commands with hardcoded arguments but happen to read request data elsewhere in the same file may trigger this rule.
-  Command injection allows an attacker to append shell metacharacters (;, &&, |, $()) to user input to execute arbitrary OS commands on the server.
-remediation: Never pass user input to exec() or execSync(). Use execFile() with an array of arguments (never a shell string), which prevents shell metacharacter injection. If dynamic commands are unavoidable, use a strict allowlist of permitted command names.
+description: >
+  Detects Node.js child_process execution calls (exec, execSync, spawn, spawnSync) used in files that also reference
+  user-controlled input (req.query, req.body, req.params) without an apparent safe execution pattern. False-positive
+  surface is medium: server-side scripts that run system commands with hardcoded arguments but happen to read request
+  data elsewhere in the same file may trigger this rule.
+
+  Command injection allows an attacker to append shell metacharacters (;, &&, |, $()) to user input to execute arbitrary
+  OS commands on the server.
+remediation: >-
+  Never pass user input to exec() or execSync(). Use execFile() with an array of arguments (never a shell string), which
+  prevents shell metacharacter injection. If dynamic commands are unavoidable, use a strict allowlist of permitted
+  command names.
 ai_guidance:
   watch_for:
-    - execFile() called with a hardcoded command string and an array of arguments (not user-controlled) is safe and may still trigger this rule.
-    - Child process calls in separate utility files may not reference request objects even though they receive user input indirectly.
-    - Build scripts, CLI tools, and test helpers that use child_process with developer-controlled input are expected false-positive sources.
+    - >-
+      execFile() called with a hardcoded command string and an array of arguments (not user-controlled) is safe and may
+      still trigger this rule.
+    - >-
+      Child process calls in separate utility files may not reference request objects even though they receive user
+      input indirectly.
+    - >-
+      Build scripts, CLI tools, and test helpers that use child_process with developer-controlled input are expected
+      false-positive sources.
   references:
     - title: OWASP Top 10:2021 A03 - Injection
       url: https://owasp.org/Top10/A03_2021-Injection/
@@ -64,3 +80,4 @@ test_cases:
           res.send(stdout);
         });
       });
+default_enabled: true

@@ -6,10 +6,14 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   owasp_llm:
     - LLM01:2025
   atlas: AML.T0051
+  owasp_2021:
+    - A03:2021
+  owasp_agentic:
+    - ASI01
 detection:
   file_patterns:
     - '**/*.js'
@@ -35,4 +39,8 @@ test_cases:
     description: Structured system and user messages
     code: 'client.messages.create({ messages: [{ role: ''user'', content: userInput }] });'
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

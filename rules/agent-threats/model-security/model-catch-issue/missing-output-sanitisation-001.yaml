@@ -6,13 +6,17 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   owasp_llm:
     - LLM05:2025
   atlas: AML.T0048
   cwe:
     - CWE-79
     - CWE-89
+  owasp_2021:
+    - A03:2021
+  owasp_agentic:
+    - ASI02
 detection:
   file_patterns:
     - '**/*.js'
@@ -27,12 +31,18 @@ detection:
     - pattern: DOMPurify|sanitizeHtml|escapeHtml|validator\.escape|parameterized|prepared
       negate: true
       description: No sanitization function found in the file
-description: |
-  Detects an LLM SDK call combined with a direct assignment to a vulnerable sink (HTTP response, innerHTML, or eval) without an obvious sanitization step in the same file. This is a pattern-level heuristic, and correct output handling always depends on the downstream sink type (e.g., HTML escaping for web pages, prepared statements for SQL).
-remediation: Always treat LLM output as untrusted user input. Apply context-specific sanitization (like DOMPurify for HTML or prepared statements for SQL) before passing it to a downstream component.
+description: >
+  Detects an LLM SDK call combined with a direct assignment to a vulnerable sink (HTTP response, innerHTML, or eval)
+  without an obvious sanitization step in the same file. This is a pattern-level heuristic, and correct output handling
+  always depends on the downstream sink type (e.g., HTML escaping for web pages, prepared statements for SQL).
+remediation: >-
+  Always treat LLM output as untrusted user input. Apply context-specific sanitization (like DOMPurify for HTML or
+  prepared statements for SQL) before passing it to a downstream component.
 ai_guidance:
   watch_for:
-    - Sanitization could occur in a different file or layer, which may result in a false positive for this file-scoped rule.
+    - >-
+      Sanitization could occur in a different file or layer, which may result in a false positive for this file-scoped
+      rule.
   references: []
   related_rule_ids: []
 test_cases:
@@ -53,4 +63,8 @@ test_cases:
         res.send(sanitizeHtml(reply.choices[0].message.content));
       });
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: false

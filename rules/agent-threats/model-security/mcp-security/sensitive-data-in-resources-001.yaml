@@ -6,10 +6,14 @@ detection_tier: regex
 scope: language-agnostic
 maps_to:
   owasp:
-    - A09:2021
+    - A09:2025
   owasp_llm:
     - LLM06:2025
   atlas: AML.T0048
+  owasp_2021:
+    - A09:2021
+  owasp_agentic:
+    - ASI03
 detection:
   scope: line
   logic: AND
@@ -31,4 +35,8 @@ test_cases:
     fixture: safe.ts
     description: Resource redacts sensitive data
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

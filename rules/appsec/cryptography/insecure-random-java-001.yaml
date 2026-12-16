@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A02:2021
+    - A04:2025
   cwe:
     - CWE-338
+  owasp_2021:
+    - A02:2021
 detection:
   file_patterns:
     - '**/*.java'
@@ -22,13 +24,23 @@ detection:
     - pattern: (?:new\s+Random|Math\.random).*(?:token|session|secret|nonce|salt|csrf|key|password)
       flags: i
       description: Non-cryptographic random used near a security-sensitive variable name
-description: |
-  Detects use of java.util.Random (new Random()) or Math.random() in Java code, particularly when the result is assigned to or used near security-sensitive variable names (token, session, secret, nonce, salt, csrf, key, password). java.util.Random is a predictable pseudo-random number generator (PRNG) and must not be used for security-sensitive operations. False-positive surface is medium: new Random() used for non-security purposes (shuffle, game logic, load balancing) will also match.
-  Note: Math.random() and java.util.Random use the same underlying algorithm and are both predictable. Use java.security.SecureRandom for all security-sensitive random value generation.
-remediation: 'Replace java.util.Random with java.security.SecureRandom: SecureRandom sr = new SecureRandom(); byte[] token = new byte[32]; sr.nextBytes(token). For token strings, encode with Base64.getUrlEncoder().encodeToString(token).'
+description: >
+  Detects use of java.util.Random (new Random()) or Math.random() in Java code, particularly when the result is assigned
+  to or used near security-sensitive variable names (token, session, secret, nonce, salt, csrf, key, password).
+  java.util.Random is a predictable pseudo-random number generator (PRNG) and must not be used for security-sensitive
+  operations. False-positive surface is medium: new Random() used for non-security purposes (shuffle, game logic, load
+  balancing) will also match.
+
+  Note: Math.random() and java.util.Random use the same underlying algorithm and are both predictable. Use
+  java.security.SecureRandom for all security-sensitive random value generation.
+remediation: >-
+  Replace java.util.Random with java.security.SecureRandom: SecureRandom sr = new SecureRandom(); byte[] token = new
+  byte[32]; sr.nextBytes(token). For token strings, encode with Base64.getUrlEncoder().encodeToString(token).
 ai_guidance:
   watch_for:
-    - java.util.Random used for non-security purposes (shuffling lists, game randomness, load balancing, test data generation) is acceptable and is a common false-positive source.
+    - >-
+      java.util.Random used for non-security purposes (shuffling lists, game randomness, load balancing, test data
+      generation) is acceptable and is a common false-positive source.
     - ThreadLocalRandom is also a non-cryptographic PRNG and should not be used for security-sensitive values.
     - java.security.SecureRandom is the correct cryptographically secure replacement.
   references:
@@ -54,3 +66,4 @@ test_cases:
       byte[] tokenBytes = new byte[32];
       sr.nextBytes(tokenBytes);
       String sessionToken = Base64.getUrlEncoder().encodeToString(tokenBytes);
+default_enabled: true

@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A09:2025
+  owasp_2021:
     - A09:2021
 detection:
   file_patterns:
@@ -26,3 +28,4 @@ test_cases:
     fixture: safe.py
     description: Python log contains an internal id
     code: print(request_id)
+default_enabled: true

@@ -1,4 +1,4 @@
-import { loadRules, Rule } from '../engine/loader';
+import { loadRules, resolveRuleId, Rule } from '../engine/loader';
 import { Finding } from '../engine/scan';
 import { computeFingerprint } from '../core/findings';
 import { toolCallEventSchema } from './schemas/tool-call.schema';
@@ -24,19 +24,45 @@ export function validateRuntimeEvent(eventType: RuntimeEvent['type'], data: stri
 
 export function inspectRuntimeEventInline(rulesDir: string, event: RuntimeEvent, ruleIds?: string[]): Finding[] {
   validateRuntimeEvent(event.type, event.data);
+  const resolvedRuleIds = ruleIds?.map(id => resolveRuleId(rulesDir, id));
   const findings: Finding[] = [];
   for (const rule of loadRules(rulesDir)) {
     if (!rule.runtime) continue;
-    if (ruleIds && !ruleIds.includes(rule.id)) continue;
+    if (resolvedRuleIds && !resolvedRuleIds.includes(rule.id)) continue;
+    if (rule.id === 'pii-leakage-in-output-001' && event.type !== 'llm-output') continue;
+
+    let textToScan = event.data;
+    if (rule.id === 'pii-leakage-in-output-001') {
+      try {
+        const parsed = JSON.parse(event.data);
+        textToScan = typeof parsed.content === 'string' ? parsed.content : '';
+      } catch {
+        textToScan = '';
+      }
+    }
+
     const conditions = rule.detection.conditions;
+    const matchedLabels: string[] = [];
     const matches = conditions.map(condition => {
-      const matched = createRegex(condition.pattern, condition.flags ?? '').test(event.data);
-      return condition.negate ? !matched : matched;
+      let matched: boolean;
+      if (condition.validator === 'my_ic_date') {
+        matched = detectMalaysianIC(textToScan);
+      } else if (condition.validator === 'my_phone') {
+        matched = detectMalaysianPhone(textToScan);
+      } else {
+        matched = createRegex(condition.pattern, condition.flags ?? '').test(textToScan);
+      }
+      const ok = condition.negate ? !matched : matched;
+      if (ok && condition.description) matchedLabels.push(condition.description);
+      return ok;
     });
     const hit = (rule.detection.logic ?? 'AND') === 'OR' ? matches.some(Boolean) : matches.every(Boolean);
     if (!hit) continue;
 
-    const fp = computeFingerprint(rule.id, '<runtime>', event.data);
+    const fp = computeFingerprint(rule.id, '<runtime>', textToScan);
+    const message = rule.id === 'pii-leakage-in-output-001'
+      ? `Detected PII patterns in LLM output: ${matchedLabels.join(', ')} (PDPA Section 9 data-integrity principle)`
+      : rule.description.split('\n')[0];
     findings.push({
       ruleId: rule.id,
       title: rule.title,
@@ -46,53 +72,13 @@ export function inspectRuntimeEventInline(rulesDir: string, event: RuntimeEvent,
       file: '<runtime>',
       line: 1,
       column: 1,
-      message: rule.description.split('\n')[0],
+      message,
       remediation: rule.remediation,
       fingerprint: fp,
       mapsTo: rule.maps_to,
       detectionTier: rule.detection_tier,
       source: 'runtime'
     });
-  }
-
-  if (event.type === 'llm-output' && (!ruleIds || ruleIds.includes('pii-leakage-in-output'))) {
-    try {
-      const parsed = JSON.parse(event.data);
-      const content = parsed.content || '';
-
-      const matchedTypes: string[] = [];
-      if (detectMalaysianIC(content)) {
-        matchedTypes.push('Malaysian IC');
-      }
-      if (detectMalaysianPhone(content)) {
-        matchedTypes.push('Phone Number');
-      }
-      if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(content)) {
-        matchedTypes.push('Email Address');
-      }
-
-      if (matchedTypes.length > 0) {
-        const fp = computeFingerprint('pii-leakage-in-output', '<runtime>', content);
-        findings.push({
-          ruleId: 'pii-leakage-in-output',
-          title: 'PII Leakage in LLM Output',
-          severity: 'medium',
-          confidence: 'heuristic',
-          category: 'model-abuse',
-          file: '<runtime>',
-          line: 1,
-          column: 1,
-          message: `Detected PII patterns in LLM output: ${matchedTypes.join(', ')} (PDPA Section 9 data-integrity principle)`,
-          remediation: 'Ensure LLM output is scrubbed of PII before being exposed or stored.',
-          fingerprint: fp,
-          mapsTo: { owasp: ['A02:2021'], owasp_llm: ['LLM02:2025'], pdpa: 'Section 9' },
-          detectionTier: 'regex',
-          source: 'runtime'
-        });
-      }
-    } catch {
-      // Ignored: invalid JSON should have been caught by validateRuntimeEvent
-    }
   }
 
   return findings;

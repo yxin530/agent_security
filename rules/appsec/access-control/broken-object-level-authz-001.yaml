@@ -6,10 +6,12 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   cwe:
     - CWE-284
     - CWE-639
+  owasp_2021:
+    - A01:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -24,9 +26,14 @@ detection:
     - pattern: req\.user\.id|userId|ownerId
       negate: true
       description: No ownership check found in the same file
-description: |
-  Detects an Express/Fastify/Koa route handler that extracts a resource ID from the request and passes it directly to a database query without an apparent ownership check (`req.user.id`, `userId`, `ownerId`). This can lead to Broken Object Level Authorization (BOLA/IDOR). Matches require human review to confirm whether the resource actually requires authorization — public-content routes are a known false-positive source.
-remediation: Ensure that any resource lookup also verifies that the authenticated user owns or has permission to access the requested resource.
+description: >
+  Detects an Express/Fastify/Koa route handler that extracts a resource ID from the request and passes it directly to a
+  database query without an apparent ownership check (`req.user.id`, `userId`, `ownerId`). This can lead to Broken
+  Object Level Authorization (BOLA/IDOR). Matches require human review to confirm whether the resource actually requires
+  authorization — public-content routes are a known false-positive source.
+remediation: >-
+  Ensure that any resource lookup also verifies that the authenticated user owns or has permission to access the
+  requested resource.
 ai_guidance:
   watch_for:
     - Public-content routes that do not require ownership checks are a known false-positive source.
@@ -51,3 +58,4 @@ test_cases:
         if (item.userId !== req.user.id) throw new ForbiddenError();
         res.json(item);
       });
+default_enabled: true

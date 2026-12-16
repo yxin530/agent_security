@@ -6,8 +6,10 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A05:2021
+    - A02:2025
   pdpa: Section 12A, Personal Data Protection (Amendment) Act 2024
+  owasp_2021:
+    - A05:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -21,8 +23,10 @@ detection:
       flags: i
       negate: true
       description: No DSAR endpoint in the file
-description: |
-  Detects files handling User models that lack a Data Subject Access Request (DSAR) route. This flags the 2024 Amendment's right-of-access obligation (Section 12A). Note that DSAR endpoints often reside in a separate router file, so this heuristic may produce false negatives for split-file architectures.
+description: >
+  Detects files handling User models that lack a Data Subject Access Request (DSAR) route. This flags the 2024
+  Amendment's right-of-access obligation (Section 12A). Note that DSAR endpoints often reside in a separate router file,
+  so this heuristic may produce false negatives for split-file architectures.
 remediation: Ensure your application provides an endpoint or mechanism for users to request and export their personal data.
 ai_guidance:
   watch_for:
@@ -46,3 +50,5 @@ test_cases:
         const data = await User.findById(req.user.id);
         res.json(data);
       });
+confidence: heuristic
+default_enabled: false

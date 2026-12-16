@@ -17,11 +17,15 @@
           "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "informational"] },
           "category": { "type": "string" },
           "detectionTier": { "type": "string", "enum": ["regex", "context-aware", "ast"] },
+          "runtime": { "type": "boolean" },
           "mapsTo": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
               "owasp": { "type": "array", "items": { "type": "string", "pattern": "^A\\d{2}:\\d{4}$" } },
+              "owasp_2021": { "type": "array", "items": { "type": "string", "pattern": "^A\\d{2}:2021$" } },
+              "owasp_agentic": { "type": "array", "items": { "type": "string", "pattern": "^ASI(0[1-9]|10)$" } },
+              "owasp_agentic_na_reason": { "type": "string" },
               "pdpa": { "type": "string", "pattern": "^Section\\s+\\d+" },
               "owasp_llm": { "type": "array", "items": { "type": "string", "pattern": "^LLM\\d{2}:20\\d{2}$" } },
               "atlas": { "type": "string", "pattern": "^AML\\.T\\d{4}$" },

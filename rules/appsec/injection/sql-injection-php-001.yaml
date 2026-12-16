@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A05:2025
+  owasp_2021:
     - A03:2021
 detection:
   file_patterns:
@@ -36,3 +38,4 @@ test_cases:
     fixture: safe.php
     description: PHP query uses a placeholder
     code: $db->query("SELECT * FROM users WHERE id = ?", [$userId]);
+default_enabled: true

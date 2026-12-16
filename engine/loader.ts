@@ -10,6 +10,7 @@ export interface DetectionCondition {
   pattern: string;
   flags?: string;
   negate?: boolean;
+  validator?: 'my_ic_date' | 'my_phone';
   description?: string;
 }
 
@@ -19,19 +20,27 @@ export interface EntropyCheck {
 }
 
 export interface Detection {
+  kind?: 'regex' | 'window' | 'structured' | 'presence' | 'unicode' | 'ast';
   extensions?: string[];
   file_patterns?: string[];
+  exclude_patterns?: string[];
   conditions: DetectionCondition[];
   logic?: 'AND' | 'OR';
   scope?: 'line' | 'file';
+  report?: 'all' | 'first';
   entropy_check?: EntropyCheck;
 }
 
 export interface MapsTo {
   owasp: string[];
+  owasp_2021?: string[];
   pdpa?: string;
   owasp_llm?: string[];
+  owasp_agentic?: string[];
+  owasp_agentic_na_reason?: string;
   atlas?: string;
+  cwe?: string[];
+  mitre_attack?: string;
 }
 
 export interface AIGuidanceReference { title: string; url: string; }
@@ -62,6 +71,9 @@ export interface Rule {
   description: string;
   remediation: string;
   test_cases: TestCase[];
+  confidence?: 'heuristic' | 'exact' | 'high' | 'medium';
+  default_enabled?: boolean;
+  detection_limitations?: string;
   runtime?: boolean;
 }
 
@@ -128,6 +140,7 @@ function validateFrameworkDocs(rulesDir: string, rules: Rule[]): void {
   const checks: Array<[string, string, (rule: Rule) => string[] | undefined]> = [
     [path.join(docsRoot, 'owasp', 'web-top-10.md'), 'maps_to.owasp', rule => rule.maps_to.owasp],
     [path.join(docsRoot, 'owasp', 'llm-top-10.md'), 'maps_to.owasp_llm', rule => rule.maps_to.owasp_llm],
+    [path.join(docsRoot, 'frameworks', 'owasp-agentic-top-10.md'), 'maps_to.owasp_agentic', rule => rule.maps_to.owasp_agentic],
     [path.join(docsRoot, 'frameworks', 'mitre-atlas.md'), 'maps_to.atlas', rule => rule.maps_to.atlas ? [rule.maps_to.atlas] : undefined],
   ];
   const failures: string[] = [];
@@ -218,9 +231,13 @@ function processFile(
   }
 
   // Parse
+  if (Buffer.byteLength(content, 'utf8') > 256 * 1024) {
+    parseErrors.push({ filePath, message: 'rule file exceeds 256 KB limit' });
+    return null;
+  }
   let doc: unknown;
   try {
-    doc = yaml.load(content) as unknown;
+    doc = yaml.load(content, { schema: yaml.JSON_SCHEMA }) as unknown;
   } catch (e: unknown) {
     parseErrors.push({ filePath, message: (e as Error).message });
     return null;
@@ -255,8 +272,33 @@ function processFile(
     }
   }
 
-  if (filePath.includes(`${path.sep}agent-threats${path.sep}`) && !rule.maps_to.owasp_llm && !rule.maps_to.atlas) {
-    violations.push({ filePath, fieldPath: 'maps_to', message: 'agent-threat rules require maps_to.owasp_llm or maps_to.atlas' });
+  if (!rule.maps_to.owasp.every(id => /^A(?:0[1-9]|10):2025$/.test(id))) {
+    violations.push({ filePath, fieldPath: 'maps_to.owasp', message: 'maps_to.owasp must use OWASP Top 10:2025 IDs (A01:2025..A10:2025)' });
+    return null;
+  }
+
+  if ((filePath.includes(`${path.sep}supply-chain${path.sep}`) || rule.category === 'supply-chain') && !rule.maps_to.owasp.includes('A03:2025')) {
+    violations.push({ filePath, fieldPath: 'maps_to.owasp', message: 'supply-chain rules must include A03:2025' });
+    return null;
+  }
+
+  if (filePath.includes(`${path.sep}agent-threats${path.sep}`)) {
+    if (!rule.maps_to.owasp_llm && !rule.maps_to.atlas) {
+      violations.push({ filePath, fieldPath: 'maps_to', message: 'agent-threat rules require maps_to.owasp_llm or maps_to.atlas' });
+      return null;
+    }
+    const asi = rule.maps_to.owasp_agentic;
+    const hasAsi = Array.isArray(asi) && asi.length > 0;
+    const hasNaReason = Array.isArray(asi) && asi.length === 0 && Boolean(rule.maps_to.owasp_agentic_na_reason?.trim());
+    if (!hasAsi && !hasNaReason) {
+      violations.push({ filePath, fieldPath: 'maps_to.owasp_agentic', message: 'agent-threat rules require maps_to.owasp_agentic (ASI01..ASI10) or [] with owasp_agentic_na_reason' });
+      return null;
+    }
+  }
+
+  const hasNegate = rule.detection.conditions.some(c => c.negate);
+  if (rule.confidence === 'heuristic' && rule.detection.scope === 'file' && hasNegate && rule.default_enabled !== false) {
+    violations.push({ filePath, fieldPath: 'default_enabled', message: 'heuristic rules with file-scope negation must set default_enabled: false' });
     return null;
   }
 
@@ -310,7 +352,10 @@ export function loadRules(rulesDir: string): Rule[] {
 
   for (const f of files) {
     const rule = processFile(f, violations, parseErrors, unreadable);
-    if (rule) rules.push(rule);
+    if (rule) {
+      ruleRelPaths.set(rule, path.relative(rulesDir, f).split(path.sep).join('/'));
+      rules.push(rule);
+    }
   }
 
   const allFailures = [
@@ -328,6 +373,98 @@ export function loadRules(rulesDir: string): Rule[] {
   validateThreatTaxonomy(rulesDir, rules);
   validateRelatedRules(rulesDir, rules);
   return rules;
+}
+
+const ruleRelPaths = new WeakMap<Rule, string>();
+
+export interface ProfileInclude {
+  default_enabled?: boolean;
+  category?: string[];
+  path_prefix?: string[];
+  has_pdpa?: boolean;
+}
+
+export interface ProfileDef {
+  extends?: string;
+  include: '*' | ProfileInclude;
+}
+
+function loadProfiles(rulesDir: string): Record<string, ProfileDef> {
+  const profilePath = path.join(rulesDir, 'profiles.json');
+  if (!fs.existsSync(profilePath)) {
+    return {
+      default: { include: { default_enabled: true } },
+      strict: { include: '*' }
+    };
+  }
+  return JSON.parse(fs.readFileSync(profilePath, 'utf8')) as Record<string, ProfileDef>;
+}
+
+function matchesProfileInclude(rule: Rule, rulesDir: string, include: '*' | ProfileInclude): boolean {
+  if (include === '*') return true;
+  if (include.default_enabled !== undefined && (rule.default_enabled ?? true) === include.default_enabled) {
+    return true;
+  }
+  if (include.category && include.category.includes(rule.category)) {
+    return true;
+  }
+  if (include.has_pdpa && Boolean(rule.maps_to.pdpa)) {
+    return true;
+  }
+  if (include.path_prefix) {
+    const rel = ruleRelPaths.get(rule) ?? '';
+    if (include.path_prefix.some(prefix => rel.startsWith(prefix))) return true;
+  }
+  return false;
+}
+
+export function resolveProfileRules(
+  rulesDir: string,
+  rules: Rule[],
+  options: { profile?: string; enabledRules?: string[] | null; excludeRules?: string[] } = {}
+): Rule[] {
+  const aliasMap = (() => {
+    const aliasPath = path.join(rulesDir, 'aliases.json');
+    if (!fs.existsSync(aliasPath)) return {} as AliasMap;
+    try { return JSON.parse(fs.readFileSync(aliasPath, 'utf8')) as AliasMap; } catch { return {} as AliasMap; }
+  })();
+  const resolveId = (id: string) => aliasMap[id] ?? id;
+
+  let selected: Set<string>;
+  if (options.enabledRules && !options.profile) {
+    selected = new Set(options.enabledRules.map(resolveId));
+  } else {
+    const profileName = options.profile ?? 'default';
+    const profiles = loadProfiles(rulesDir);
+    if (!profiles[profileName]) {
+      throw new LoadError(`Unknown profile: ${profileName}`);
+    }
+    const chain: ProfileDef[] = [];
+    let current: string | undefined = profileName;
+    const seen = new Set<string>();
+    while (current) {
+      if (seen.has(current)) throw new LoadError(`Circular profile inheritance: ${current}`);
+      seen.add(current);
+      const def: ProfileDef | undefined = profiles[current];
+      if (!def) throw new LoadError(`Unknown parent profile: ${current}`);
+      chain.push(def);
+      current = def.extends;
+    }
+    selected = new Set(
+      rules
+        .filter(rule => chain.some(def => matchesProfileInclude(rule, rulesDir, def.include)))
+        .map(rule => rule.id)
+    );
+    if (options.enabledRules) {
+      for (const id of options.enabledRules) selected.add(resolveId(id));
+    }
+  }
+
+  if (options.excludeRules) {
+    for (const id of options.excludeRules) selected.delete(resolveId(id));
+  }
+
+  return rules.filter(rule => selected.has(rule.id));
 }
 
 /** Resolve a legacy rule ID to its current ID using the validated alias map. */

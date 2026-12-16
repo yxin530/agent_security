@@ -7,8 +7,10 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A07:2021
+    - A07:2025
   pdpa: Section 25, Personal Data Protection Act 2010 (as amended)
+  owasp_2021:
+    - A07:2021
 detection:
   file_patterns:
     - '**/.env'
@@ -21,11 +23,15 @@ detection:
   logic: OR
   report: first
   conditions:
-    - pattern: '.*'
+    - pattern: .*
       description: Any content in committed dotenv file
-description: |
-  Detects committed .env, .env.local, or .env.production files in the repository. These files typically contain sensitive configuration secrets, API keys, and database credentials and should be ignored via .gitignore. Note that template files like .env.example or .env.sample are excluded.
-remediation: Add .env, .env.local, and .env.production to .gitignore and remove them from version control history using git rm --cached.
+description: >
+  Detects committed .env, .env.local, or .env.production files in the repository. These files typically contain
+  sensitive configuration secrets, API keys, and database credentials and should be ignored via .gitignore. Note that
+  template files like .env.example or .env.sample are excluded.
+remediation: >-
+  Add .env, .env.local, and .env.production to .gitignore and remove them from version control history using git rm
+  --cached.
 ai_guidance:
   watch_for:
     - Committed credentials inside dotenv files.
@@ -58,3 +64,4 @@ test_cases:
     fixture: tn.env.sample
     description: Sample dotenv file should not trigger
     code: API_KEY=your_key_here
+default_enabled: true

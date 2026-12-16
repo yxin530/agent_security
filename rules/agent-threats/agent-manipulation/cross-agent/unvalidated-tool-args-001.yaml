@@ -6,10 +6,14 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A03:2021
+    - A05:2025
   owasp_llm:
     - LLM01:2025
   atlas: AML.T0051
+  owasp_2021:
+    - A03:2021
+  owasp_agentic:
+    - ASI02
 detection:
   file_patterns:
     - '**/*.js'
@@ -22,7 +26,9 @@ detection:
   conditions:
     - pattern: (exec|execSync|spawn|system|shell|eval)\s*\(\s*(toolCall|functionCall|tool_result|toolResult)
       flags: i
-description: Detects tool or function-call data passed directly into shell or eval-like execution without a visible validation step.
+description: >-
+  Detects tool or function-call data passed directly into shell or eval-like execution without a visible validation
+  step.
 remediation: Validate tool arguments against an allowlist and constrain executable commands before execution.
 test_cases:
   - type: true_positive
@@ -34,5 +40,9 @@ test_cases:
     description: Tool argument validated before exec
     code: const command = allowlist(toolCall.arguments.command); exec(command);
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
 runtime: true
+default_enabled: true

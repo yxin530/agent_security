@@ -6,9 +6,11 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A04:2021
+    - A06:2025
   cwe:
     - CWE-770
+  owasp_2021:
+    - A04:2021
 detection:
   file_patterns:
     - '**/*.py'
@@ -21,14 +23,25 @@ detection:
       flags: i
       negate: true
       description: No Flask-Limiter, slowapi, or rate limiting decorator found
-description: |
-  Detects Flask or FastAPI route handler functions that have no apparent rate limiting decorator (Flask-Limiter's @limiter.limit, slowapi's @limiter.limit). False-positive surface is high: rate limiting is often applied at a reverse proxy (nginx, Caddy), API gateway (AWS API GW, Kong), or middleware layer not visible in the route file.
-  Missing rate limiting allows brute-force credential attacks, API resource exhaustion, or abuse of expensive operations (LLM calls, email sending) at no cost to the attacker. This rule is a review signal — confirm infrastructure-level controls before treating this as a finding.
-remediation: Use Flask-Limiter (pip install Flask-Limiter) with @limiter.limit('5 per minute') on sensitive routes, or slowapi for FastAPI. For production, combine application-level limiting with nginx rate_limit_zone or API gateway throttling.
+description: >
+  Detects Flask or FastAPI route handler functions that have no apparent rate limiting decorator (Flask-Limiter's
+  @limiter.limit, slowapi's @limiter.limit). False-positive surface is high: rate limiting is often applied at a reverse
+  proxy (nginx, Caddy), API gateway (AWS API GW, Kong), or middleware layer not visible in the route file.
+
+  Missing rate limiting allows brute-force credential attacks, API resource exhaustion, or abuse of expensive operations
+  (LLM calls, email sending) at no cost to the attacker. This rule is a review signal — confirm infrastructure-level
+  controls before treating this as a finding.
+remediation: >-
+  Use Flask-Limiter (pip install Flask-Limiter) with @limiter.limit('5 per minute') on sensitive routes, or slowapi for
+  FastAPI. For production, combine application-level limiting with nginx rate_limit_zone or API gateway throttling.
 ai_guidance:
   watch_for:
-    - nginx rate_limit_zone, AWS API Gateway throttling, or Cloudflare rate limiting at the infrastructure layer will not appear in the Python route file.
-    - FastAPI's BackgroundTasks and middleware-based rate limiting (via a Starlette middleware class) are valid alternatives not detectable at the decorator level.
+    - >-
+      nginx rate_limit_zone, AWS API Gateway throttling, or Cloudflare rate limiting at the infrastructure layer will
+      not appear in the Python route file.
+    - >-
+      FastAPI's BackgroundTasks and middleware-based rate limiting (via a Starlette middleware class) are valid
+      alternatives not detectable at the decorator level.
     - Public read-only routes (GET /health, GET /version) may not need rate limiting.
   references:
     - title: OWASP Top 10:2021 A04 - Insecure Design
@@ -62,3 +75,5 @@ test_cases:
       def login():
           data = request.get_json()
           return auth_service.authenticate(data['email'], data['password'])
+confidence: heuristic
+default_enabled: false

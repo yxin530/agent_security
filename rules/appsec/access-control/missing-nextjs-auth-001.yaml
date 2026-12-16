@@ -6,10 +6,12 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   cwe:
     - CWE-284
     - CWE-306
+  owasp_2021:
+    - A01:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -25,15 +27,29 @@ detection:
       flags: i
       negate: true
       description: No authentication check found in the file
-description: |
-  Detects Next.js API route handlers (both Pages Router default exports and App Router GET/POST/PUT/DELETE/PATCH named exports) that contain no apparent authentication check. False-positive surface is high: many routes are intentionally public (e.g., public API endpoints, health checks, webhook receivers). A match requires human review to confirm whether the endpoint should be protected.
-  Supports both Pages Router (export default function handler) and App Router (export async function GET/POST/PUT/DELETE/PATCH) patterns. Authentication libraries detected include NextAuth (getSession, getServerSession), next-auth v5 (auth()), withAuth higher-order component, and custom verifyToken/checkAuth patterns.
-remediation: Use getServerSession() (NextAuth v4) or auth() (NextAuth v5) at the start of every protected API route. For App Router, use middleware.ts with the auth() wrapper to protect entire route groups.
+description: >
+  Detects Next.js API route handlers (both Pages Router default exports and App Router GET/POST/PUT/DELETE/PATCH named
+  exports) that contain no apparent authentication check. False-positive surface is high: many routes are intentionally
+  public (e.g., public API endpoints, health checks, webhook receivers). A match requires human review to confirm
+  whether the endpoint should be protected.
+
+  Supports both Pages Router (export default function handler) and App Router (export async function
+  GET/POST/PUT/DELETE/PATCH) patterns. Authentication libraries detected include NextAuth (getSession,
+  getServerSession), next-auth v5 (auth()), withAuth higher-order component, and custom verifyToken/checkAuth patterns.
+remediation: >-
+  Use getServerSession() (NextAuth v4) or auth() (NextAuth v5) at the start of every protected API route. For App
+  Router, use middleware.ts with the auth() wrapper to protect entire route groups.
 ai_guidance:
   watch_for:
-    - Public API routes (health checks, webhook receivers, OAuth callbacks, public content endpoints) are intentionally unauthenticated and are the primary false-positive source.
-    - Authentication enforced at the middleware layer (middleware.ts with matcher config) will not appear in the individual route file.
-    - App Router with the auth() wrapper at the layout or middleware level provides route-group-level protection not visible here.
+    - >-
+      Public API routes (health checks, webhook receivers, OAuth callbacks, public content endpoints) are intentionally
+      unauthenticated and are the primary false-positive source.
+    - >-
+      Authentication enforced at the middleware layer (middleware.ts with matcher config) will not appear in the
+      individual route file.
+    - >-
+      App Router with the auth() wrapper at the layout or middleware level provides route-group-level protection not
+      visible here.
   references:
     - title: NextAuth.js - Protecting Routes
       url: https://next-auth.js.org/tutorials/securing-pages-and-api-routes
@@ -65,3 +81,5 @@ test_cases:
         await db.user.update({ where: { id: body.id }, data: body });
         return Response.json({ ok: true });
       }
+confidence: heuristic
+default_enabled: false

@@ -6,12 +6,16 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A08:2021
+    - A08:2025
   owasp_llm:
     - LLM03:2025
     - LLM04:2025
   cwe:
     - CWE-345
+  owasp_2021:
+    - A08:2021
+  owasp_agentic:
+    - ASI04
 detection:
   file_patterns:
     - '**/*.js'
@@ -27,9 +31,12 @@ detection:
       flags: i
       negate: true
       description: Negated — no visible provenance, integrity, or license check on the same line
-description: |
-  Detects dataset loading or ingestion calls that lack a visible provenance, integrity hash, or approval verification on the same line. Consuming untrusted datasets introduces risks of data poisoning and copyright/license violations.
-  Distinct from unverified-fine-tune-source-001 which detects user-writable sources passed to a fine-tuning API. This rule targets the ingestion step where metadata should be verified.
+description: >
+  Detects dataset loading or ingestion calls that lack a visible provenance, integrity hash, or approval verification on
+  the same line. Consuming untrusted datasets introduces risks of data poisoning and copyright/license violations.
+
+  Distinct from unverified-fine-tune-source-001 which detects user-writable sources passed to a fine-tuning API. This
+  rule targets the ingestion step where metadata should be verified.
 remediation: |
   Verify dataset provenance and integrity before use:
     # Python
@@ -50,16 +57,17 @@ test_cases:
   - type: true_positive
     fixture: vulnerable.py
     description: Dataset loaded without hash or revision
-    code: 'dataset = load_dataset("org/data")'
+    code: dataset = load_dataset("org/data")
   - type: true_negative
     fixture: safe.py
     description: Dataset loaded with hash revision
-    code: 'dataset = load_dataset("org/data", revision="sha1-hash")'
+    code: dataset = load_dataset("org/data", revision="sha1-hash")
   - type: true_positive
     fixture: vulnerable.ts
     description: TS dataset load without checksum
-    code: 'const data = await loadDataset("data.csv");'
+    code: const data = await loadDataset("data.csv");
   - type: true_negative
     fixture: safe.ts
     description: TS dataset load with checksum
     code: 'const data = await loadDataset("data.csv", { checksum: expectedHash });'
+default_enabled: true

@@ -42,6 +42,9 @@ export async function runCli(argv = process.argv.slice(2)): Promise<number> {
     : path.join(root, 'rules');
   const rulesDir = parsed.rules ? path.resolve(parsed.rules) : defaultRules;
   const format = parsed.format ?? 'text';
+  const profile = parsed.profile;
+  const enabledRules = parsed.rule ? parsed.rule.split(',').map(s => s.trim()).filter(Boolean) : undefined;
+  const excludeRules = parsed['exclude-rule'] ? parsed['exclude-rule'].split(',').map(s => s.trim()).filter(Boolean) : undefined;
   const failOn = (parsed['fail-on'] ?? 'high').toLowerCase() as Severity;
   const timeoutMs = parsed.timeout ? Number(parsed.timeout) : undefined;
 
@@ -57,11 +60,15 @@ export async function runCli(argv = process.argv.slice(2)): Promise<number> {
 
   try {
     const result = await scanDetailedInWorkers(rulesDir, targetDir, {
+      profile,
+      enabledRules,
+      excludeRules,
       timeoutMs: Number.isFinite(timeoutMs) ? timeoutMs : undefined
     });
 
     if (format === 'json') {
       console.log(formatJson(result.findings, result.scannedFiles, {
+        profile: profile ?? 'default',
         skippedFiles: result.skippedFiles,
         truncated: result.truncated,
         durationMs: result.durationMs

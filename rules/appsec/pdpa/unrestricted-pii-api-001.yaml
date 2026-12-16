@@ -6,8 +6,10 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   pdpa: Section 8, Personal Data Protection Act 2010 (as amended)
+  owasp_2021:
+    - A01:2021
 detection:
   file_patterns:
     - '**/*.js'
@@ -21,9 +23,13 @@ detection:
     - pattern: req\.user\.role|hasPermission|checkScope|isAdmin|authorize|requireAuth|req\.user\.id
       negate: true
       description: No authorization guard
-description: |
-  Detects API handlers that return PII fields without an apparent authorization guard in the same file. This flags the PDPA Disclosure Principle (Section 8). Some PII endpoints are legitimately public or verified elsewhere; this requires review of the route's intended audience.
-remediation: Ensure endpoints returning PII enforce proper authorization (e.g., verifying the requesting user owns the data or has administrative rights).
+description: >
+  Detects API handlers that return PII fields without an apparent authorization guard in the same file. This flags the
+  PDPA Disclosure Principle (Section 8). Some PII endpoints are legitimately public or verified elsewhere; this requires
+  review of the route's intended audience.
+remediation: >-
+  Ensure endpoints returning PII enforce proper authorization (e.g., verifying the requesting user owns the data or has
+  administrative rights).
 ai_guidance:
   watch_for:
     - Authorization middleware applied globally or in a router file may prevent a false positive here.
@@ -47,3 +53,5 @@ test_cases:
         const u = await User.findById(req.params.id);
         res.json({ nric: u.nric });
       });
+confidence: heuristic
+default_enabled: false

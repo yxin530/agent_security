@@ -6,12 +6,16 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A05:2021
+    - A02:2025
   owasp_llm:
     - LLM07:2025
   atlas: AML.T0046
   cwe:
     - CWE-200
+  owasp_2021:
+    - A05:2021
+  owasp_agentic:
+    - ASI01
 detection:
   file_patterns:
     - '**/*.js'
@@ -23,11 +27,14 @@ detection:
     - pattern: system_?prompt|SYSTEM_PROMPT|systemMessage|systemRole
       flags: i
       description: Reads a system prompt variable
-    - pattern: (?:res\.(?:send|json|end)\(|return\s+|response\.body\s*=)[^;]*(?:system_?prompt|SYSTEM_PROMPT|systemMessage|systemRole)
+    - pattern: >-
+        (?:res\.(?:send|json|end)\(|return\s+|response\.body\s*=)[^;]*(?:system_?prompt|SYSTEM_PROMPT|systemMessage|systemRole)
       flags: i
       description: System prompt used in a response body
-description: |
-  Detects when a variable whose name indicates it holds a system prompt is used directly in an HTTP response. This pattern is a narrow, hardcoded variable name heuristic, and runtime log inspection may be needed for full coverage of system prompt leakage.
+description: >
+  Detects when a variable whose name indicates it holds a system prompt is used directly in an HTTP response. This
+  pattern is a narrow, hardcoded variable name heuristic, and runtime log inspection may be needed for full coverage of
+  system prompt leakage.
 remediation: Never return system instructions, roles, or raw prompts directly to the end user in an API response.
 ai_guidance:
   watch_for:
@@ -52,4 +59,8 @@ test_cases:
         res.json({ message: 'OK' });
       });
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

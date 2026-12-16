@@ -6,13 +6,17 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A04:2021
+    - A06:2025
   owasp_llm:
     - LLM06:2025
     - LLM05:2025
   cwe:
     - CWE-400
     - CWE-834
+  owasp_2021:
+    - A04:2021
+  owasp_agentic:
+    - ASI10
 detection:
   file_patterns:
     - '**/*.js'
@@ -21,16 +25,22 @@ detection:
   scope: line
   logic: AND
   conditions:
-    - pattern: (?:(while|for)\s*\([^\n]*?(true|True|agent\.isRunning|1\s*==\s*1|loop|continue)|while\s+(True|true)\s*:|for\s+.*\s+in\s+iter\s*\(\s*int\s*,\s*1\s*\))
+    - pattern: >-
+        (?:(while|for)\s*\([^\n]*?(true|True|agent\.isRunning|1\s*==\s*1|loop|continue)|while\s+(True|true)\s*:|for\s+.*\s+in\s+iter\s*\(\s*int\s*,\s*1\s*\))
       flags: i
       description: Detects an unbounded loop that drives agent orchestration
     - pattern: (maxSteps|max_steps|budget|maxIterations|max_iterations|stepLimit|step_limit|timeout|break)
       flags: i
       negate: true
       description: Negated — no visible step budget, timeout, or break condition on the same line
-description: |
-  Detects agent orchestration loops (`while (true)`) that lack a visible step budget, iteration limit, or timeout declaration on the same line. Autonomous agents running in unbounded loops can consume infinite API credits or compute resources if they encounter a hallucination loop, an unresolvable tool error, or a malicious prompt designed to trap the agent (Denial of Wallet).
-  Line-scope heuristic: the rule cannot trace budget variables defined outside the loop header. A negative result means no recognizable budget keyword is in the loop declaration.
+description: >
+  Detects agent orchestration loops (`while (true)`) that lack a visible step budget, iteration limit, or timeout
+  declaration on the same line. Autonomous agents running in unbounded loops can consume infinite API credits or compute
+  resources if they encounter a hallucination loop, an unresolvable tool error, or a malicious prompt designed to trap
+  the agent (Denial of Wallet).
+
+  Line-scope heuristic: the rule cannot trace budget variables defined outside the loop header. A negative result means
+  no recognizable budget keyword is in the loop declaration.
 remediation: |
   Enforce a strict step limit, token budget, or timeout on every agent orchestration loop:
     // TypeScript
@@ -56,17 +66,20 @@ ai_guidance:
   related_rule_ids:
     - missing-llm-error-handling-001
   reasoning_notes: Detects unbounded loop patterns and negated budget keywords on the same line.
-detection_limitations: As a line-scope regex heuristic, this rule cannot verify break conditions inside the loop body. It may produce false negatives if the loop limits are evaluated within the loop block, and false positives if non-agent loops (e.g., event listeners) match the pattern.
+detection_limitations: >-
+  As a line-scope regex heuristic, this rule cannot verify break conditions inside the loop body. It may produce false
+  negatives if the loop limits are evaluated within the loop block, and false positives if non-agent loops (e.g., event
+  listeners) match the pattern.
 confidence: heuristic
 test_cases:
   - type: true_positive
     fixture: vulnerable.ts
     description: Infinite agent orchestration loop with no budget
-    code: 'while (agent.isRunning()) { await agent.step(); }'
+    code: while (agent.isRunning()) { await agent.step(); }
   - type: true_negative
     fixture: safe.ts
     description: Agent loop bounded by maxSteps
-    code: 'while (agent.isRunning() && steps < maxSteps) { await agent.step(); steps++; }'
+    code: while (agent.isRunning() && steps < maxSteps) { await agent.step(); steps++; }
   - type: true_positive
     fixture: vulnerable.py
     description: Infinite Python while loop
@@ -75,3 +88,4 @@ test_cases:
     fixture: safe.py
     description: Python loop bounded by max_iterations
     code: 'for step in range(max_iterations): agent.step()'
+default_enabled: true

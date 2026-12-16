@@ -14,10 +14,14 @@ ai_guidance:
     - remote-payload-exec-001
 maps_to:
   owasp:
-    - A08:2021
+    - A08:2025
   owasp_llm:
     - LLM03:2025
   atlas: AML.T0048
+  owasp_2021:
+    - A08:2021
+  owasp_agentic:
+    - ASI04
 detection:
   file_patterns:
     - '*.js'
@@ -25,13 +29,17 @@ detection:
     - '*.py'
   scope: line
   conditions:
-    - pattern: (?:npm\s+update\s+--force|npm\s+install\s+(?:--save\s+)?(?:\$|\{)|pip\s+install\s+--upgrade\s+(?:\$|\{)|go\s+get\s+-u\s+(?:\$|\{))
+    - pattern: >-
+        (?:npm\s+update\s+--force|npm\s+install\s+(?:--save\s+)?(?:\$|\{)|pip\s+install\s+--upgrade\s+(?:\$|\{)|go\s+get\s+-u\s+(?:\$|\{))
       flags: i
       description: Detects dynamic installation patterns like npm update --force or unpinned package names in string interpolation
-description: |
-  Detects dynamic package installation commands (e.g. `npm update --force`, `npm install <dynamic>`, `pip install --upgrade <dynamic>`) where the package name or version is sourced from a variable (not a string literal pinned version).
-remediation: |
-  Do not use runtime variables for package versions or force upgrades without strictly validating the source. Pin versions for secure, deterministic builds.
+description: >
+  Detects dynamic package installation commands (e.g. `npm update --force`, `npm install <dynamic>`, `pip install
+  --upgrade <dynamic>`) where the package name or version is sourced from a variable (not a string literal pinned
+  version).
+remediation: >
+  Do not use runtime variables for package versions or force upgrades without strictly validating the source. Pin
+  versions for secure, deterministic builds.
 test_cases:
   - type: true_positive
     description: dynamic package install variable
@@ -42,4 +50,8 @@ test_cases:
     fixture: safe.ts
     code: exec(`npm install lodash@4.17.21`);
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

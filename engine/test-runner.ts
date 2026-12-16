@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as os from 'os';
 import { loadRules, Rule } from './loader';
 import { scan } from './scan';
+import { inspectRuntimeEventInline } from '../monitor/index';
 
 const packageRoot = path.resolve(__dirname, '../..');
 const rulesDir = fs.existsSync(path.join(packageRoot, 'dist', 'rules'))
@@ -22,16 +23,20 @@ function runCase(rule: Rule, type: 'true_positive' | 'true_negative', fixture: s
     return `FAKE${'0'.repeat(count - 4)}`;
   });
   let findings;
-  if (expanded !== content) {
+  if (rule.runtime && rule.id === 'pii-leakage-in-output-001') {
+    const parsed = JSON.parse(expanded);
+    const eventType = parsed.type === 'tool_call' ? 'tool-call' : parsed.type === 'llm_input' ? 'llm-input' : 'llm-output';
+    findings = inspectRuntimeEventInline(rulesDir, { type: eventType, data: expanded }, [rule.id]);
+  } else if (expanded !== content) {
     const temporaryFixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-security-fixture-'));
     try {
       fs.writeFileSync(path.join(temporaryFixtureDir, path.basename(fixturePath)), expanded);
-      findings = scan(rulesDir, temporaryFixtureDir).filter(f => f.ruleId === rule.id && f.file === path.basename(fixturePath));
+      findings = scan(rulesDir, temporaryFixtureDir, { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === path.basename(fixturePath));
     } finally {
       fs.rmSync(temporaryFixtureDir, { recursive: true, force: true });
     }
   } else {
-    findings = scan(rulesDir, path.dirname(fixturePath)).filter(f => f.ruleId === rule.id && f.file === path.basename(fixturePath));
+    findings = scan(rulesDir, path.dirname(fixturePath), { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === path.basename(fixturePath));
   }
   const detected = findings.length > 0;
   const expected = type === 'true_positive';
@@ -47,7 +52,7 @@ function runAdversarial(): void {
     const dir = path.join(root, rule.id);
     if (!fs.existsSync(dir)) continue;
     for (const fixture of fs.readdirSync(dir)) {
-      const findings = scan(rulesDir, dir).filter(f => f.ruleId === rule.id && f.file === fixture);
+      const findings = scan(rulesDir, dir, { profile: 'strict' }).filter(f => f.ruleId === rule.id && f.file === fixture);
       if (findings.length === 0) { failedAdversarial++; console.error(`FAIL adversarial ${rule.id} ${fixture}`); }
       else { passedAdversarial++; console.log(`PASS adversarial ${rule.id} ${fixture}`); }
     }

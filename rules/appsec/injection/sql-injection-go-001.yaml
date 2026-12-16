@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A05:2025
+  owasp_2021:
     - A03:2021
 detection:
   file_patterns:
@@ -38,3 +40,4 @@ test_cases:
     fixture: safe.go
     description: Go query uses a placeholder argument
     code: db.Query("SELECT * FROM users WHERE id = ?", userID)
+default_enabled: true

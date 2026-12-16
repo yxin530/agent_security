@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A02:2025
+  owasp_2021:
     - A05:2021
 detection:
   file_patterns:
@@ -19,9 +21,13 @@ detection:
     - pattern: \.AllowCredentials\s*\(\s*\)
       flags: i
       description: CORS policy builder sets AllowCredentials
-description: |
-  Detects ASP.NET Core applications that combine `.AllowAnyOrigin()` with `.AllowCredentials()` in a CORS policy builder. While modern ASP.NET Core will often throw an exception at runtime if this exact combination is executed, it is a common AI-generated mistake and a clear sign of dangerous intent that should be flagged statically.
-remediation: Use `.WithOrigins("https://your-app.com")` when calling `.AllowCredentials()`. Never combine a wildcard origin with allowed credentials.
+description: >
+  Detects ASP.NET Core applications that combine `.AllowAnyOrigin()` with `.AllowCredentials()` in a CORS policy
+  builder. While modern ASP.NET Core will often throw an exception at runtime if this exact combination is executed, it
+  is a common AI-generated mistake and a clear sign of dangerous intent that should be flagged statically.
+remediation: >-
+  Use `.WithOrigins("https://your-app.com")` when calling `.AllowCredentials()`. Never combine a wildcard origin with
+  allowed credentials.
 test_cases:
   - type: true_positive
     fixture: vulnerable.cs
@@ -39,3 +45,4 @@ test_cases:
           options.AddPolicy("CorsPolicy",
               builder => builder.AllowAnyOrigin().AllowAnyMethod());
       });
+default_enabled: true

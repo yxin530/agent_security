@@ -6,6 +6,8 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
+    - A02:2025
+  owasp_2021:
     - A05:2021
 detection:
   file_patterns:
@@ -26,3 +28,4 @@ test_cases:
     fixture: safe.go
     description: Go handler uses explicit origin
     code: w.Header().Set("Access-Control-Allow-Origin", "https://example.com")
+default_enabled: true

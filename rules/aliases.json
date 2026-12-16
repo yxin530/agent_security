@@ -4,5 +4,6 @@
   "wildcard-cors-001": "wildcard-cors-js-001",
   "missing-rate-limit-001": "missing-rate-limit-js-001",
   "missing-breach-log-001": "missing-breach-log-js-001",
-  "pii-in-logs-001": "pii-in-logs-js-001"
+  "pii-in-logs-001": "pii-in-logs-js-001",
+  "pii-leakage-in-output": "pii-leakage-in-output-001"
 }

@@ -6,12 +6,16 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A01:2021
+    - A01:2025
   owasp_llm:
     - LLM02:2025
     - LLM08:2025
   cwe:
     - CWE-200
+  owasp_2021:
+    - A01:2021
+  owasp_agentic:
+    - ASI03
 detection:
   file_patterns:
     - '**/*.js'
@@ -20,7 +24,8 @@ detection:
   scope: file
   logic: AND
   conditions:
-    - pattern: (?:getUser|getUserById|getRecord|(?:db\.|database\.|query\(|find\(|findOne\(|find_one\(|findAll\(|fetch\(|retrieve\()[^;]*(email|phone|password|ssn|nric|dob|credit_card|passport|ic_number|_id|\bid\b))
+    - pattern: >-
+        (?:getUser|getUserById|getRecord|(?:db\.|database\.|query\(|find\(|findOne\(|find_one\(|findAll\(|fetch\(|retrieve\()[^;]*(email|phone|password|ssn|nric|dob|credit_card|passport|ic_number|_id|\bid\b))
       flags: i
       description: File retrieves a data record containing recognizable PII fields
     - pattern: (messages|prompt|content|system|developer|context)\s*[\.\[\(:=].*?(result|record|user|data|row|doc|profile)
@@ -30,9 +35,14 @@ detection:
       flags: i
       negate: true
       description: Negated — no visible minimization step anywhere in the file
-description: |
-  Detects files where a database or retrieval query fetches records containing recognizable PII fields (email, phone, password, ssn, credit_card, etc.) and the result is subsequently forwarded into a model prompt or message context without a visible redaction, masking, or minimization step. This exposes raw personal data to the model and to any logged model context.
-  File-scope heuristic: the rule cannot trace variables across module boundaries. A negative result means no recognizable minimization call was found in the same file.
+description: >
+  Detects files where a database or retrieval query fetches records containing recognizable PII fields (email, phone,
+  password, ssn, credit_card, etc.) and the result is subsequently forwarded into a model prompt or message context
+  without a visible redaction, masking, or minimization step. This exposes raw personal data to the model and to any
+  logged model context.
+
+  File-scope heuristic: the rule cannot trace variables across module boundaries. A negative result means no
+  recognizable minimization call was found in the same file.
 remediation: |
   Redact or project only necessary fields before including data in the model context:
     // TypeScript
@@ -58,7 +68,10 @@ ai_guidance:
     - agent-credential-exposure-001
     - rag-retrieval-access-control-001
   reasoning_notes: File-scope pattern only. Cross-module redaction layers are not visible to this rule.
-detection_limitations: As a file-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if PII fields use custom naming conventions, and false positives if redaction is enforced in a database view or ORM layer outside this file.
+detection_limitations: >-
+  As a file-scope regex heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if PII
+  fields use custom naming conventions, and false positives if redaction is enforced in a database view or ORM layer
+  outside this file.
 confidence: heuristic
 test_cases:
   - type: true_positive
@@ -87,3 +100,4 @@ test_cases:
       user = db.find_one({"_id": user_id})
       safe_user = mask(user, fields=["email", "phone"])
       client.chat.completions.create(messages=[{"role": "user", "content": str(safe_user)}])
+default_enabled: false

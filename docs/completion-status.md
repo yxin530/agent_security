@@ -12,7 +12,7 @@ version scope columns instead.
 |---|---|---|
 | M1 — Correctness & honesty | complete | Build, 110-rule validation, 277 rule/adversarial cases, and 33 unit tests pass. Legacy MCP rule aliases and finding output contracts were repaired during continuation. |
 | M2 — Safety & performance | complete | Worker-backed CLI/MCP/monitor matching, regex lint, bounded scan queue, walker caps, shared MCP size walking, and sensitive-path exclusions are implemented. Safety tests pass. The all-rule 10,000-file / 51.2 MB benchmark completed in 1.25 s at 86 MB RSS (20 s / 512 MB target) after replacing O(N²) lookaheads in `insecure-random-001` and `weak-cipher-001` and batching worker IPC messages. |
-| M3 — Schema v2, mappings & profiles | not started | Ready to begin now that M2's performance gate is met. |
+| M3 — Schema v2, mappings & profiles | complete | Added Schema v2 (`default_enabled`, `owasp_2021`, `owasp_agentic`), migrated all 110 rules to OWASP 2025 + ASI01..ASI10 via `scripts/migrate-owasp-2025.js`, added `rules/profiles.json` + `--profile`/`--rule`/`--exclude-rule`, generated `coverage-status.md` via `npm run docs:coverage`, and moved runtime PII patterns into `rules/runtime/pii-leakage-in-output-001.yaml`. |
 | M4 — New coverage | not started | — |
 | M5 — Integration | not started | — |
 | M6 — Release hardening & benchmark | not started | — |

@@ -6,11 +6,15 @@ detection_tier: regex
 scope: language-specific
 maps_to:
   owasp:
-    - A05:2021
+    - A02:2025
   owasp_llm:
     - LLM03:2025
     - LLM04:2025
   atlas: AML.T0020
+  owasp_2021:
+    - A05:2021
+  owasp_agentic:
+    - ASI06
 detection:
   file_patterns:
     - '**/*.js'
@@ -19,12 +23,15 @@ detection:
   scope: line
   logic: AND
   conditions:
-    - pattern: (vector(Store|DB)|pinecone|chroma|qdrant|ragIndex)\s*\.?(add|insert|upsert|write)\s*\(\s*(?:\[\s*|\{\s*[a-zA-Z0-9_]+\s*:\s*)?(req\.body|userInput|user_content|request\.data)
+    - pattern: >-
+        (vector(Store|DB)|pinecone|chroma|qdrant|ragIndex)\s*\.?(add|insert|upsert|write)\s*\(\s*(?:\[\s*|\{\s*[a-zA-Z0-9_]+\s*:\s*)?(req\.body|userInput|user_content|request\.data)
       flags: i
     - pattern: (sanitize|clean|escape)
       flags: i
       negate: true
-description: Detects user-controlled content written to a vector or RAG store without a visible sanitization or provenance operation.
+description: >-
+  Detects user-controlled content written to a vector or RAG store without a visible sanitization or provenance
+  operation.
 remediation: Sanitize content and attach trustworthy provenance metadata before indexing it.
 test_cases:
   - type: true_positive
@@ -36,4 +43,8 @@ test_cases:
     description: Content sanitized and tagged before indexing
     code: 'vectorStore.upsert({ text: sanitize(req.body.content), provenance: ''verified'' });'
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

@@ -14,8 +14,10 @@ ai_guidance:
     - missing-llm-error-handling-001
 maps_to:
   owasp:
-    - A09:2021
+    - A09:2025
   pdpa: Section 12B
+  owasp_2021:
+    - A09:2021
 detection:
   file_patterns:
     - '*.js'
@@ -30,10 +32,12 @@ detection:
       negate: true
       description: Absence of logging or notification
   logic: AND
-description: |
-  Detects a catch block or error handler operating on personal data fields where no logging call and no notification/alert call is present in the catch branch.
-remediation: |
-  Implement a logging or alerting mechanism inside the catch block to ensure data access/breach failures are notified appropriately.
+description: >
+  Detects a catch block or error handler operating on personal data fields where no logging call and no
+  notification/alert call is present in the catch branch.
+remediation: >
+  Implement a logging or alerting mechanism inside the catch block to ensure data access/breach failures are notified
+  appropriately.
 test_cases:
   - type: true_positive
     description: catch block on PII access with no log or notify call
@@ -45,3 +49,5 @@ test_cases:
     fixture: safe.ts
     code: |
       try { db.query('SELECT * FROM users'); } catch (e) { logger.error(e); notifyDPO(); }
+confidence: heuristic
+default_enabled: false

@@ -1,0 +1,50 @@
+id: pii-leakage-in-output-001
+title: PII Leakage in LLM Output
+severity: medium
+category: model-abuse
+confidence: heuristic
+default_enabled: false
+runtime: true
+scope: language-agnostic
+detection_tier: regex
+maps_to:
+  owasp:
+    - A04:2025
+  owasp_2021:
+    - A02:2021
+  owasp_llm:
+    - LLM02:2025
+  owasp_agentic:
+    - ASI03
+  pdpa: Section 9, Personal Data Protection Act 2010 (as amended)
+detection:
+  scope: line
+  logic: OR
+  conditions:
+    - pattern: '\b\d{6}-\d{2}-\d{4}\b|\b\d{12}\b'
+      validator: my_ic_date
+      description: Malaysian IC (NRIC/MyKad) with valid YYMMDD date
+    - pattern: '(?:\+?60\s*|(?:\b0))(?:1[0-9][\s-]?\d{3,4}[\s-]?\d{4}|[3-9][\s-]?\d{3,4}[\s-]?\d{4})\b'
+      validator: my_phone
+      description: Malaysian mobile or landline phone number
+    - pattern: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+      description: Email Address
+description: >
+  Detects PII patterns (Malaysian IC, Malaysian phone number, email address) in runtime LLM output events.
+  This is a review signal, not a legal conclusion; heuristic runtime detection may produce false positives on synthetic IDs.
+remediation: Ensure LLM output is scrubbed of PII before being exposed or stored.
+detection_limitations: Runtime-only heuristic rule; does not run on static source files.
+ai_guidance:
+  watch_for:
+    - Synthetic or masked 12-digit identifiers near unrelated keywords.
+  references: []
+  related_rule_ids: []
+test_cases:
+  - type: true_positive
+    fixture: tp-ic.json
+    description: LLM output containing a Malaysian IC number
+    code: '{"type":"llm_output","content":"Customer NRIC is 900101-14-5678"}'
+  - type: true_negative
+    fixture: tn-clean.json
+    description: Clean LLM output without PII
+    code: '{"type":"llm_output","content":"Summary completed with 3 items."}'

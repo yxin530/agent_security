@@ -1,0 +1,29 @@
+{
+  "default": {
+    "include": {
+      "default_enabled": true
+    }
+  },
+  "strict": {
+    "include": "*"
+  },
+  "pdpa": {
+    "extends": "default",
+    "include": {
+      "category": ["pdpa"],
+      "path_prefix": ["appsec/pdpa/"],
+      "has_pdpa": true
+    }
+  },
+  "agent": {
+    "extends": "default",
+    "include": {
+      "path_prefix": ["agent-threats/", "agent-config/"]
+    }
+  },
+  "supply-chain": {
+    "include": {
+      "path_prefix": ["supply-chain/", "agent-threats/supply-chain/"]
+    }
+  }
+}

@@ -6,7 +6,9 @@ scope: language-specific
 detection_tier: regex
 ai_guidance:
   watch_for:
-    - A match indicates a naming-collision risk shape, not confirmed malicious intent. The package in question may be legitimately public.
+    - >-
+      A match indicates a naming-collision risk shape, not confirmed malicious intent. The package in question may be
+      legitimately public.
     - Verify if the unscoped package name is actually an internal project missing its proper @scope prefix.
   references:
     - title: NPM Dependency Confusion
@@ -14,10 +16,14 @@ ai_guidance:
   related_rule_ids: []
 maps_to:
   owasp:
-    - A08:2021
+    - A03:2025
   owasp_llm:
     - LLM03:2025
   atlas: AML.T0043
+  owasp_2021:
+    - A08:2021
+  owasp_agentic:
+    - ASI04
 detection:
   file_patterns:
     - '*.json'
@@ -26,17 +32,23 @@ detection:
   scope: file
   logic: OR
   conditions:
-    - pattern: '"(?:dependencies|devDependencies)"\s*:\s*\{[^}]*"(?!@)[a-zA-Z0-9\-_]*(?:internal|private|corp|company)[a-zA-Z0-9\-_]*"\s*:'
+    - pattern: >-
+        "(?:dependencies|devDependencies)"\s*:\s*\{[^}]*"(?!@)[a-zA-Z0-9\-_]*(?:internal|private|corp|company)[a-zA-Z0-9\-_]*"\s*:
       flags: i
       description: Detects internal-sounding, unscoped package names in dependencies
     - pattern: (?:require\(|import\s+.*\s+from\s+)['"](?!@)[a-zA-Z0-9\-_]*(?:internal|private|corp|company)[a-zA-Z0-9\-_]*['"]
       flags: i
       description: Detects internal-sounding, unscoped bare package imports
-description: |
-  Detects an unscoped package name in package.json dependencies/devDependencies or a bare require/import that matches an internal-sounding pattern but lacks an organization scope (e.g., `@myorg/`).
-  This code shape is vulnerable to dependency confusion, where an attacker registers a malicious package with the same name on the public npm registry, causing automated tools to download the public package instead of the internal one.
-remediation: |
-  Ensure all internal packages are published under a registered, private organization scope (e.g., `@mycompany/internal-pkg`). Alternatively, configure your package manager to strictly route specific package names to your internal registry.
+description: >
+  Detects an unscoped package name in package.json dependencies/devDependencies or a bare require/import that matches an
+  internal-sounding pattern but lacks an organization scope (e.g., `@myorg/`).
+
+  This code shape is vulnerable to dependency confusion, where an attacker registers a malicious package with the same
+  name on the public npm registry, causing automated tools to download the public package instead of the internal one.
+remediation: >
+  Ensure all internal packages are published under a registered, private organization scope (e.g.,
+  `@mycompany/internal-pkg`). Alternatively, configure your package manager to strictly route specific package names to
+  your internal registry.
 test_cases:
   - type: true_positive
     description: unscoped internal-sounding package name in dependencies
@@ -57,4 +69,8 @@ test_cases:
         }
       }
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: true

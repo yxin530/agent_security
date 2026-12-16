@@ -14,8 +14,12 @@ ai_guidance:
     - credential-stuffing-pattern-001
 maps_to:
   owasp:
-    - A07:2021
+    - A07:2025
   atlas: AML.T0043
+  owasp_2021:
+    - A07:2021
+  owasp_agentic:
+    - ASI03
 detection:
   file_patterns:
     - '*.js'
@@ -30,8 +34,9 @@ detection:
       negate: true
       description: Absence of session regeneration
   logic: AND
-description: |
-  Detects a function body containing a successful authentication assignment (e.g. `req.session.user =`, `session.set()`, `jwt.sign()`) where no session regeneration call is present within the same function scope.
+description: >
+  Detects a function body containing a successful authentication assignment (e.g. `req.session.user =`, `session.set()`,
+  `jwt.sign()`) where no session regeneration call is present within the same function scope.
 remediation: |
   Always regenerate the session token after a successful authentication event to prevent session fixation.
 test_cases:
@@ -54,4 +59,8 @@ test_cases:
         });
       }
 confidence: heuristic
-detection_limitations: As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same line.
+detection_limitations: >-
+  As a regex-based heuristic, this rule cannot perform data-flow analysis. It may produce false negatives if variables
+  are reassigned or obfuscated, and false positives if safe wrapper functions or benign logging are used on the same
+  line.
+default_enabled: false
