@@ -12,19 +12,24 @@ permissions:
 
 jobs:
   test:
+    strategy:
+      matrix:
+        node-version: [22, 24]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: node dist/engine/loader.js --validate
       - run: npm run validate:rules
       - run: npm run test:rules
       - run: npm test
+      - run: node scripts/check-versions.js
+      - run: node scripts/gen-coverage-doc.js --check
       - run: npm pack --dry-run
       - name: Verify documented coverage
         run: |
@@ -44,10 +49,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@yxin530'
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm publish
         env:
