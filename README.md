@@ -15,7 +15,7 @@ npx @yxin530/agent-security-engine --target <path>
 ```
 
 For CI, SARIF code scanning (`--format sarif`), diff-only PR scans (`--diff origin/main`), or pre-commit hooks:
-- **GitHub Action:** use `uses: yxin530/agent_security@v0.10.0` (see `action.yml`) and upload the generated SARIF with `github/codeql-action/upload-sarif`.
+- **GitHub Action:** use `uses: yxin530/agent_security@v0.21.0` (see `action.yml`) and upload the generated SARIF with `github/codeql-action/upload-sarif`.
 - **Pre-commit:** add `repo: https://github.com/yxin530/agent_security` with hook `agent-security-scan` (see `.pre-commit-hooks.yaml`).
 - **Local development:** `npm ci --ignore-scripts && npm run build && npm run validate:rules && npm run test:rules && npm test`.
 
