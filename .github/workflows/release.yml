@@ -25,6 +25,13 @@ jobs:
       - run: npm run validate:rules
       - run: npm run test:rules
       - run: npm test
-      - run: npm publish --registry https://registry.npmjs.org --provenance --access public
+      - name: Publish to npmjs.com (when NPM_TOKEN is set)
+        shell: bash
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret is not set; skipping npmjs.org publish (GitHub Packages is handled by CI)."
+            exit 0
+          fi
+          npm publish --registry https://registry.npmjs.org --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
