@@ -97,7 +97,7 @@ function generate() {
 
 const generated = generate();
 if (process.argv.includes('--check')) {
-  const existing = fs.existsSync(OUT_PATH) ? fs.readFileSync(OUT_PATH, 'utf8') : '';
+  const existing = fs.existsSync(OUT_PATH) ? fs.readFileSync(OUT_PATH, 'utf8').replace(/\r\n/g, '\n') : '';
   if (existing !== generated) {
     console.error('docs/agent-threats/coverage-status.md is stale. Run `npm run docs:coverage`.');
     process.exitCode = 1;
