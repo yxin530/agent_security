@@ -41,17 +41,17 @@
     "build": "tsc && node scripts/build-assets.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.30.0",
-    "ajv": "8.20.0",
-    "js-yaml": "5.2.3",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ajv": "8.21.0",
+    "js-yaml": "5.6.2",
     "yaml": "2.9.1",
-    "zod": "3.25.76"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/js-yaml": "4.0.9",
-    "@types/node": "26.1.2",
-    "fast-check": "4.9.0",
+    "@types/node": "26.6.12",
+    "fast-check": "5.0.1",
     "ts-node": "10.9.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
