@@ -1,6 +1,6 @@
 {
   "name": "@yxin530/agent-security-engine",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "engines": {
     "node": ">=22"
   },

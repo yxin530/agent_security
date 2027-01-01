@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.21.0
+## 0.21.1
 
 - **M6: Release Hardening & Benchmark**:
   - Added cross-platform `scripts/build-assets.js`, `SECURITY.md`, `docs/migration/0.9-to-0.10.md`, and PDPA commencement verification date in `docs/legal/pdpa-2024-mapping.md`.
