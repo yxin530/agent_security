@@ -11,8 +11,8 @@ let hasErrors = false;
 const changelogPath = path.join(root, 'CHANGELOG.md');
 if (fs.existsSync(changelogPath)) {
   const changelog = fs.readFileSync(changelogPath, 'utf8');
-  const versionHeaderRegex = new RegExp(`##\\s*\\[?${expectedVersion.replace(/\./g, '\\.')}\\]?`);
-  if (!versionHeaderRegex.test(changelog) && !changelog.includes('## Unreleased')) {
+  const hasVersionHeader = changelog.includes(`## ${expectedVersion}`) || changelog.includes(`## [${expectedVersion}]`);
+  if (!hasVersionHeader && !changelog.includes('## Unreleased')) {
     console.error(`CHANGELOG.md does not contain header for version ${expectedVersion} or '## Unreleased'`);
     hasErrors = true;
   }

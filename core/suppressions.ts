@@ -14,7 +14,10 @@ function extractCommentBody(line: string): string | null {
   if (idx === -1) return null;
   const before = line.slice(0, idx);
   if (!COMMENT_PREFIXES.some(p => before.includes(p))) return null;
-  return line.slice(idx).replace(/\s*(?:\*\/|-->)\s*$/, '').trim();
+  let trimmed = line.slice(idx).trim();
+  if (trimmed.endsWith('*/')) trimmed = trimmed.slice(0, -2).trim();
+  else if (trimmed.endsWith('-->')) trimmed = trimmed.slice(0, -3).trim();
+  return trimmed;
 }
 
 function isStandaloneCommentLine(line: string): boolean {
