@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "rulesetVersion",
+    "profile",
+    "scannedFiles",
+    "findingsCount",
+    "findings",
+    "summary",
+    "skippedFiles",
+    "suppressed",
+    "baselineSuppressed",
+    "warnings",
+    "truncated",
+    "durationMs",
+    "timestamp"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "rulesetVersion": { "type": "string", "minLength": 1 },
+    "profile": { "type": "string", "minLength": 1 },
+    "scannedFiles": { "type": "integer", "minimum": 0 },
+    "findingsCount": { "type": "integer", "minimum": 0 },
+    "findings": { "type": "array" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "bySeverity"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["critical", "high", "medium", "low", "informational"],
+          "properties": {
+            "critical": { "type": "integer", "minimum": 0 },
+            "high": { "type": "integer", "minimum": 0 },
+            "medium": { "type": "integer", "minimum": 0 },
+            "low": { "type": "integer", "minimum": 0 },
+            "informational": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "skippedFiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tooLarge", "binary", "minified", "ignored"],
+      "properties": {
+        "tooLarge": { "type": "integer", "minimum": 0 },
+        "binary": { "type": "integer", "minimum": 0 },
+        "minified": { "type": "integer", "minimum": 0 },
+        "ignored": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "suppressed": { "type": "array" },
+    "baselineSuppressed": { "type": "integer", "minimum": 0 },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "truncated": { "type": "boolean" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "timestamp": { "type": "string", "minLength": 1 }
+  }
+}

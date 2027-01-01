@@ -12,6 +12,8 @@ import { walkDirectory, SkippedFiles, WalkerOptions } from './walker';
 import { matchAnyRule, compileConditions, ruleAppliesToFile } from '../matchers/index';
 import { CompiledRuleConditions } from '../matchers/regex';
 import { scanFilesInWorkers } from './worker-pool';
+import { parseSuppressionsForFile, SuppressedRecord } from './suppressions';
+import { applyBaseline, writeBaselineFile } from './baseline';
 
 export interface ScanOptions extends WalkerOptions {
   timeoutMs?: number;
@@ -19,6 +21,9 @@ export interface ScanOptions extends WalkerOptions {
   profile?: string;
   enabledRules?: string[] | null;
   excludeRules?: string[];
+  baseline?: string;
+  writeBaseline?: string;
+  includeSnippets?: boolean;
   now?: () => number;
 }
 
@@ -28,6 +33,10 @@ export interface ScanResult {
   scannedFiles: number;
   skippedFiles: SkippedFiles;
   durationMs: number;
+  suppressed?: SuppressedRecord[];
+  baselineSuppressed?: number;
+  warnings?: string[];
+  activeRules?: Rule[];
 }
 
 export function matchesPattern(relativePath: string, pattern: string): boolean {
@@ -49,6 +58,60 @@ function loadAliasMap(rulesDir: string): Record<string, string> {
     } catch {}
   }
   return {};
+}
+
+function postProcessFindings(
+  rawFindings: Finding[],
+  filePaths: Map<string, string>,
+  options: ScanOptions
+): { findings: Finding[]; suppressed: SuppressedRecord[]; baselineSuppressed: number; warnings: string[] } {
+  const deduped = deduplicateFindings(rawFindings);
+  const warnings: string[] = [];
+  const suppressed: SuppressedRecord[] = [];
+  const suppressionCache = new Map<string, Map<number, Map<string, string>>>();
+
+  for (const [relPath, fullPath] of filePaths.entries()) {
+    try {
+      const text = fs.readFileSync(fullPath, 'utf8');
+      if (text.includes('agent-security-ignore')) {
+        const parsed = parseSuppressionsForFile(relPath, text);
+        suppressionCache.set(relPath, parsed.map);
+        warnings.push(...parsed.warnings);
+      }
+    } catch {}
+  }
+
+  const afterSuppressions: Finding[] = [];
+  for (const f of deduped) {
+    const fileMap = suppressionCache.get(f.file);
+    const reason = fileMap?.get(f.line)?.get(f.ruleId);
+    if (reason) {
+      if (f.severity === 'critical') {
+        suppressed.push({
+          ruleId: f.ruleId,
+          file: f.file,
+          line: f.line,
+          column: f.column,
+          reason,
+          kind: 'inSource'
+        });
+      }
+      continue;
+    }
+    afterSuppressions.push(f);
+  }
+
+  const sorted = sortFindings(afterSuppressions);
+  if (options.writeBaseline) {
+    writeBaselineFile(options.writeBaseline, sorted);
+  }
+  const baselined = applyBaseline(sorted, options.baseline);
+  return {
+    findings: baselined.findings,
+    suppressed,
+    baselineSuppressed: baselined.baselineSuppressed,
+    warnings
+  };
 }
 
 /**
@@ -78,7 +141,8 @@ export function scanDetailed(rulesDir: string, targetDir: string, options: ScanO
 
   const { files, skippedFiles } = walkDirectory(targetDir, {
     maxFileBytes: options.maxFileBytes,
-    followSymlinks: options.followSymlinks
+    followSymlinks: options.followSymlinks,
+    diffRef: options.diffRef
   });
 
   const rawFindings: Finding[] = [];
@@ -141,16 +205,20 @@ export function scanDetailed(rulesDir: string, targetDir: string, options: ScanO
     }
   }
 
-  const deduped = deduplicateFindings(rawFindings);
-  const sorted = sortFindings(deduped);
+  const fileMap = new Map(files.map(f => [f.relativePath, f.fullPath]));
+  const processed = postProcessFindings(rawFindings, fileMap, options);
   const durationMs = now() - started;
 
   return {
-    findings: sorted,
+    findings: processed.findings,
     truncated,
     scannedFiles,
     skippedFiles,
-    durationMs
+    durationMs,
+    suppressed: processed.suppressed,
+    baselineSuppressed: processed.baselineSuppressed,
+    warnings: processed.warnings,
+    activeRules: rules
   };
 }
 
@@ -175,11 +243,17 @@ export async function scanDetailedInWorkers(rulesDir: string, targetDir: string,
   const totalTimeoutMs = options.timeoutMs ?? 30_000;
   const remainingMs = Math.max(0, totalTimeoutMs - (Date.now() - started));
   const result = await scanFilesInWorkers(rules, files, { timeoutMs: remainingMs, workers: options.workers });
+  const fileMap = new Map(files.map(f => [f.relativePath, f.fullPath]));
+  const processed = postProcessFindings(result.findings, fileMap, options);
   return {
-    findings: result.findings,
+    findings: processed.findings,
     truncated: result.truncated,
     scannedFiles: result.scannedFiles,
     skippedFiles,
-    durationMs: Date.now() - started
+    durationMs: Date.now() - started,
+    suppressed: processed.suppressed,
+    baselineSuppressed: processed.baselineSuppressed,
+    warnings: processed.warnings,
+    activeRules: rules
   };
 }

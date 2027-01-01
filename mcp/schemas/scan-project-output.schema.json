@@ -5,6 +5,7 @@
   "required": ["schemaVersion", "findings", "summary", "scannedFiles", "scanDurationMs", "warnings", "truncated", "ruleMetadata"],
   "properties": {
     "schemaVersion": { "type": "string" },
+    "untrustedContent": { "type": "boolean" },
     "findings": {
       "type": "array",
       "items": {

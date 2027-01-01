@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import { scanDetailedInWorkers } from '../core/scan-session';
 import { formatTerminal } from '../reporters/text';
 import { formatJson } from '../reporters/json';
+import { formatSarif } from '../reporters/sarif';
 import { ExitCode } from '../core/exit-codes';
 import { Severity } from '../core/findings';
 
@@ -45,6 +46,10 @@ export async function runCli(argv = process.argv.slice(2)): Promise<number> {
   const profile = parsed.profile;
   const enabledRules = parsed.rule ? parsed.rule.split(',').map(s => s.trim()).filter(Boolean) : undefined;
   const excludeRules = parsed['exclude-rule'] ? parsed['exclude-rule'].split(',').map(s => s.trim()).filter(Boolean) : undefined;
+  const diffRef = parsed.diff;
+  const baseline = parsed.baseline ? path.resolve(parsed.baseline) : undefined;
+  const writeBaseline = parsed['write-baseline'] ? path.resolve(parsed['write-baseline']) : undefined;
+  const followSymlinks = parsed['follow-symlinks'] === 'true';
   const failOn = (parsed['fail-on'] ?? 'high').toLowerCase() as Severity;
   const timeoutMs = parsed.timeout ? Number(parsed.timeout) : undefined;
 
@@ -63,19 +68,36 @@ export async function runCli(argv = process.argv.slice(2)): Promise<number> {
       profile,
       enabledRules,
       excludeRules,
+      diffRef,
+      baseline,
+      writeBaseline,
+      followSymlinks,
       timeoutMs: Number.isFinite(timeoutMs) ? timeoutMs : undefined
     });
+
+    for (const warning of result.warnings ?? []) {
+      console.error(`Warning: ${warning}`);
+    }
 
     if (format === 'json') {
       console.log(formatJson(result.findings, result.scannedFiles, {
         profile: profile ?? 'default',
         skippedFiles: result.skippedFiles,
+        suppressed: result.suppressed,
+        baselineSuppressed: result.baselineSuppressed,
+        warnings: result.warnings,
         truncated: result.truncated,
         durationMs: result.durationMs
       }));
+    } else if (format === 'sarif') {
+      console.log(formatSarif(result.findings, {
+        rules: result.activeRules,
+        suppressed: result.suppressed
+      }));
     } else {
       console.log(formatTerminal(result.findings, {
-        skippedFiles: result.skippedFiles
+        skippedFiles: result.skippedFiles,
+        suppressedCount: (result.suppressed?.length ?? 0) + (result.baselineSuppressed ?? 0)
       }));
     }
 

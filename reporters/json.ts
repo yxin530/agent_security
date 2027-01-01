@@ -7,6 +7,8 @@ export interface JsonReportOptions {
   profile?: string;
   skippedFiles?: SkippedFiles;
   suppressed?: any[];
+  baselineSuppressed?: number;
+  warnings?: string[];
   truncated?: boolean;
   durationMs?: number;
 }
@@ -52,6 +54,8 @@ export function formatJson(
     },
     skippedFiles: skipped,
     suppressed: options.suppressed ?? [],
+    baselineSuppressed: options.baselineSuppressed ?? 0,
+    warnings: options.warnings ?? [],
     truncated: options.truncated ?? false,
     durationMs: options.durationMs ?? 0,
     timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')

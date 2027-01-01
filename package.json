@@ -38,7 +38,7 @@
     "bench": "node scripts/bench.js",
     "docs:coverage": "node scripts/gen-coverage-doc.js",
     "check-versions": "node scripts/check-versions.js",
-    "build": "tsc && rm -rf dist/rules && mkdir -p dist/rules dist/docs/owasp dist/docs/frameworks dist/docs/agent-threats && cp -R rules/. dist/rules/ && cp docs/owasp/*.md dist/docs/owasp/ && cp docs/frameworks/*.md dist/docs/frameworks/ && cp docs/agent-threats/*.md dist/docs/agent-threats/"
+    "build": "tsc && rm -rf dist/rules dist/schemas && mkdir -p dist/rules dist/schemas dist/docs/owasp dist/docs/frameworks dist/docs/agent-threats && cp -R rules/. dist/rules/ && cp -R schemas/. dist/schemas/ && cp docs/owasp/*.md dist/docs/owasp/ && cp docs/frameworks/*.md dist/docs/frameworks/ && cp docs/agent-threats/*.md dist/docs/agent-threats/"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.30.0",

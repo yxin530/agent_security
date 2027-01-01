@@ -11,6 +11,7 @@ export interface McpConfig extends Limits {
   loggingLevel: 'silent' | 'info' | 'debug' | 'audit';
   auditLogPath?: string;
   redactionEnabled: boolean;
+  includeSnippets?: boolean;
   expectedClientIds?: string[];
   allowedClientIds?: string[]; // Deprecated alias for expectedClientIds
   scanRateLimitPerMinute?: number;
@@ -48,6 +49,7 @@ export function loadConfig(): McpConfig {
     loggingLevel: file.loggingLevel ?? 'info',
     auditLogPath: file.auditLogPath ? path.resolve(file.auditLogPath) : undefined,
     redactionEnabled: file.redactionEnabled ?? true,
+    includeSnippets: file.includeSnippets ?? false,
     expectedClientIds,
     allowedClientIds: file.allowedClientIds,
     scanRateLimitPerMinute: file.scanRateLimitPerMinute,

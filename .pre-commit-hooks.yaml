@@ -1,0 +1,7 @@
+- id: agent-security-scan
+  name: Agent Security Engine Scan
+  description: Run deterministic offline security checks on staged files.
+  entry: agent-security-engine
+  language: node
+  pass_filenames: false
+  args: ['--target', '.']

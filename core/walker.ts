@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { execFileSync } from 'child_process';
 import { normalizePathPosix } from './findings';
 
 export interface SkippedFiles {
@@ -14,6 +15,7 @@ export interface WalkerOptions {
   maxTotalBytes?: number;
   maxFiles?: number;
   followSymlinks?: boolean;
+  diffRef?: string;
 }
 
 export interface WalkedFile {
@@ -55,7 +57,27 @@ export function isMinifiedFile(filePath: string, content: string): boolean {
   return false;
 }
 
+function resolveDiffFiles(targetDir: string, diffRef: string): Set<string> {
+  let out: string;
+  try {
+    out = execFileSync('git', ['diff', '--name-only', diffRef], {
+      cwd: targetDir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+  } catch (error) {
+    throw new Error(`git diff failed for ref "${diffRef}": ${(error as Error).message}`);
+  }
+  const set = new Set<string>();
+  for (const line of out.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (trimmed) set.add(normalizePathPosix(trimmed));
+  }
+  return set;
+}
+
 export function walkDirectory(targetDir: string, options: WalkerOptions = {}): WalkerResult {
+  const diffFiles = options.diffRef ? resolveDiffFiles(targetDir, options.diffRef) : null;
   const maxBytes = options.maxFileBytes ?? DEFAULT_MAX_FILE_BYTES;
   const maxTotalBytes = options.maxTotalBytes ?? Number.POSITIVE_INFINITY;
   const maxFiles = options.maxFiles ?? 100_000;
@@ -212,5 +234,6 @@ export function walkDirectory(targetDir: string, options: WalkerOptions = {}): W
 
   visitedDirectories.add(realRoot);
   walk(realRoot);
-  return { files, skippedFiles };
+  const filtered = diffFiles ? files.filter(f => diffFiles.has(f.relativePath)) : files;
+  return { files: filtered, skippedFiles };
 }

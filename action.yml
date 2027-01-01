@@ -1,0 +1,44 @@
+name: Agent Security Engine
+description: Deterministic offline security scanner for SaaS, web apps, and AI-agent configurations.
+inputs:
+  target:
+    description: Directory to scan
+    required: false
+    default: '.'
+  profile:
+    description: Rule profile (default, strict, pdpa, agent, supply-chain)
+    required: false
+    default: 'default'
+  fail-on:
+    description: Minimum severity to fail on (critical, high, medium, low, informational)
+    required: false
+    default: 'high'
+  diff-ref:
+    description: Optional git ref for diff-only scanning (e.g. origin/main)
+    required: false
+    default: ''
+  sarif-file:
+    description: Path to write SARIF 2.1.0 output
+    required: false
+    default: 'agent-security.sarif'
+outputs:
+  sarif-file:
+    description: Generated SARIF file path
+    value: ${{ steps.scan.outputs.sarif_file }}
+runs:
+  using: composite
+  steps:
+    - name: Run Agent Security Engine
+      id: scan
+      shell: bash
+      run: |
+        ARGS=(--target "${{ inputs.target }}" --profile "${{ inputs.profile }}" --fail-on "${{ inputs.fail-on }}" --format sarif)
+        if [ -n "${{ inputs.diff-ref }}" ]; then
+          ARGS+=(--diff "${{ inputs.diff-ref }}")
+        fi
+        set +e
+        node "${{ github.action_path }}/dist/cli/scan.js" "${ARGS[@]}" > "${{ inputs.sarif-file }}"
+        CODE=$?
+        set -e
+        echo "sarif_file=${{ inputs.sarif-file }}" >> "$GITHUB_OUTPUT"
+        exit "$CODE"

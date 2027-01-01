@@ -2,6 +2,13 @@
 
 ## 0.10.0
 
+- **M5: Integration**:
+  - Added `--diff <git-ref>` for diff-only scanning (`ENG-10`).
+  - Added `--format sarif` (SARIF 2.1.0 with `partialFingerprints` and `security-severity`) (`OUT-01`).
+  - Added inline `agent-security-ignore[rule-id]: <reason>` suppressions (`OUT-02`) and `--baseline`/`--write-baseline` (`OUT-03`).
+  - Added `schemas/scan-output.schema.json` (`OUT-04`), `.pre-commit-hooks.yaml`, and reusable `action.yml` (`OUT-05`).
+  - Updated MCP `scan_project` with `untrustedContent: true` and default snippet omission (`MCP-06`).
+
 - **M4: New Coverage**:
   - Added `window`, `structured` (JSON/JSONC + `yaml` LineCounter), `presence`, and `unicode` matchers (`matchers/`).
   - Added 8 supply-chain rules (`SC-01`–`SC-08` under `rules/supply-chain/`), 6 agent-config & instruction-file rules (`AG-01`–`AG-06` under `rules/agent-config/`), and 3 MCP server rules (`MCPR-01`–`MCPR-03` under `rules/agent-threats/model-security/mcp-security/`).
