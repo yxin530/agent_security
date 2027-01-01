@@ -18,7 +18,7 @@ detection:
   scope: file
   logic: AND
   conditions:
-    - pattern: (?:res|response)\.(?:send|write|json|end)\s*\(
+    - pattern: (?:res|response)\.(?:send|write|end)\s*\(
       description: Response write call
     - pattern: req\.(?:query|body|params)\.\w+
       description: Uses request input parameter

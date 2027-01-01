@@ -1,0 +1,13 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "command-injection-py-001",
+      "file": "app.py"
+    },
+    {
+      "ruleId": "sql-injection-py-001",
+      "file": "app.py"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "xss-react-dangerouslySetInnerHTML-001",
+      "file": "app/page.tsx"
+    },
+    {
+      "ruleId": "nextjs-exposed-env-001",
+      "file": ".env.local"
+    },
+    {
+      "ruleId": "dotenv-committed-001",
+      "file": ".env.local"
+    },
+    {
+      "ruleId": "secret-assignment-001",
+      "file": ".env.local"
+    }
+  ]
+}

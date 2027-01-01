@@ -1,0 +1,13 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "sql-injection-go-001",
+      "file": "main.go"
+    },
+    {
+      "ruleId": "wildcard-cors-go-001",
+      "file": "main.go"
+    }
+  ]
+}

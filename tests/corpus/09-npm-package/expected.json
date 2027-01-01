@@ -1,0 +1,13 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "npm-install-script-001",
+      "file": "package.json"
+    },
+    {
+      "ruleId": "unpinned-dependency-001",
+      "file": "package.json"
+    }
+  ]
+}

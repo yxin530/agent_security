@@ -1,0 +1,9 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "hardcoded-llm-key-001",
+      "file": "agent.ts"
+    }
+  ]
+}

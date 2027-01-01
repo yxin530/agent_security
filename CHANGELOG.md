@@ -2,6 +2,11 @@
 
 ## 0.10.0
 
+- **M6: Release Hardening & Benchmark**:
+  - Added cross-platform `scripts/build-assets.js`, `SECURITY.md`, `docs/migration/0.9-to-0.10.md`, and PDPA commencement verification date in `docs/legal/pdpa-2024-mapping.md`.
+  - Added 12 corpus projects (`tests/corpus/`), corpus precision/recall benchmarking in `scripts/bench.js`, and `docs/benchmarks.md` (`QA-01`–`QA-03`).
+  - Added `NFR-04` network-isolation test, strict baselined self-scan (`REL-08`), `.github/dependabot.yml`, `codeql.yml`, `scorecard.yml`, `release.yml`, `nightly-bench.yml`, and SHA-pinned GitHub Actions (`REL-03`–`REL-07`).
+
 - **M5: Integration**:
   - Added `--diff <git-ref>` for diff-only scanning (`ENG-10`).
   - Added `--format sarif` (SARIF 2.1.0 with `partialFingerprints` and `security-severity`) (`OUT-01`).

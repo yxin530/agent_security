@@ -1,0 +1,25 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "gha-excessive-permissions-001",
+      "file": ".github/workflows/bad.yml"
+    },
+    {
+      "ruleId": "gha-unpinned-action-001",
+      "file": ".github/workflows/bad.yml"
+    },
+    {
+      "ruleId": "gha-pull-request-target-001",
+      "file": ".github/workflows/bad.yml"
+    },
+    {
+      "ruleId": "gha-script-injection-001",
+      "file": ".github/workflows/bad.yml"
+    },
+    {
+      "ruleId": "npm-publish-without-provenance-001",
+      "file": ".github/workflows/bad.yml"
+    }
+  ]
+}

@@ -43,6 +43,14 @@ if (fs.existsSync(mcpServerPath)) {
   }
 }
 
+// 4. Check exact pinning of runtime dependencies (REL-07)
+for (const [dep, ver] of Object.entries(pkg.dependencies || {})) {
+  if (/^[\^~><*]/.test(String(ver))) {
+    console.error(`Runtime dependency '${dep}' is not pinned exactly: '${ver}' (REL-07)`);
+    hasErrors = true;
+  }
+}
+
 if (hasErrors) {
   console.error(`check-versions failed: version inconsistencies detected.`);
   process.exit(1);

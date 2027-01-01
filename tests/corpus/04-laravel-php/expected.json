@@ -1,0 +1,17 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "wildcard-cors-php-001",
+      "file": "controller.php"
+    },
+    {
+      "ruleId": "sql-injection-php-001",
+      "file": "controller.php"
+    },
+    {
+      "ruleId": "xss-php-001",
+      "file": "controller.php"
+    }
+  ]
+}

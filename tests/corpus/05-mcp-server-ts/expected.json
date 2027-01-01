@@ -1,0 +1,33 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "mcp-tool-path-traversal-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "mcp-tool-command-injection-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "unrestricted-shell-exec-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tools.ts"
+    },
+    {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "tools.ts"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "mcp-tool-path-traversal-001",
+      "file": "server.py"
+    },
+    {
+      "ruleId": "mcp-tool-command-injection-001",
+      "file": "server.py"
+    },
+    {
+      "ruleId": "command-injection-py-001",
+      "file": "server.py"
+    },
+    {
+      "ruleId": "missing-audit-logging-001",
+      "file": "server.py"
+    },
+    {
+      "ruleId": "missing-tool-auth-001",
+      "file": "server.py"
+    },
+    {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "server.py"
+    }
+  ]
+}

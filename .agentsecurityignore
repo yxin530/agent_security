@@ -1,0 +1,4 @@
+tests/fixtures/**
+tests/adversarial/**
+tests/corpus/**
+.agentsecurity-baseline.json

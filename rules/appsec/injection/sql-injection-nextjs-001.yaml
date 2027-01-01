@@ -20,7 +20,7 @@ detection:
   scope: file
   logic: AND
   conditions:
-    - pattern: (?:req\.body|searchParams\.get\(|params\.|request\.json\()
+    - pattern: (?:req\.body|searchParams\.get\(|request\.json\(|NextRequest|NextResponse|export\s+(?:default\s+)?async\s+function\s+(?:handler|GET|POST|PUT|DELETE|PATCH)\s*\()
       description: User-controlled input from Next.js API route or server component
     - pattern: (SELECT|INSERT|UPDATE|DELETE|DROP)\s+[^'"`]*[`'"]\s*\+|\$\{(?:req\.body|searchParams|params)
       flags: i

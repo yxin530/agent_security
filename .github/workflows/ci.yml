@@ -8,17 +8,22 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   test:
     strategy:
       matrix:
-        node-version: [22, 24]
-    runs-on: ubuntu-latest
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: [22]
+        include:
+          - os: ubuntu-latest
+            node-version: 24
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/setup-node@39370e3970a6d050c480ffad5ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
@@ -31,12 +36,16 @@ jobs:
       - run: node scripts/check-versions.js
       - run: node scripts/gen-coverage-doc.js --check
       - run: npm pack --dry-run
+      - name: Self-scan (strict)
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == 22
+        run: node dist/cli/scan.js --target . --profile strict --baseline .agentsecurity-baseline.json --fail-on high
       - name: Verify documented coverage
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == 22
+        shell: bash
         run: |
           for rule in sql-injection-php-001 sql-injection-go-001 wildcard-cors-php-001 wildcard-cors-go-001 missing-rate-limit-php-001 missing-rate-limit-go-001 pii-in-logs-php-001 pii-in-logs-go-001 pii-in-logs-py-001 unvalidated-tool-args-001 unsanitized-rag-write-001 unescaped-prompt-concat-001 hardcoded-llm-key-001 permissive-mcp-grant-001 no-llm-rate-limit-001 unvalidated-agent-write-001; do
             grep -q "$rule" README.md
           done
-
 
   publish-github-package:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
@@ -46,8 +55,8 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/setup-node@39370e3970a6d050c480ffad5ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com

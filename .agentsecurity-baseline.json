@@ -1,0 +1,1119 @@
+{
+  "version": 1,
+  "engineVersion": "0.10.0",
+  "createdAt": "2027-01-01T13:20:08Z",
+  "fingerprints": {
+    "fae90eb699e32d8c": {
+      "ruleId": "npm-publish-without-provenance-001",
+      "file": ".github/workflows/ci.yml"
+    },
+    "5b60a210d9c00f5d": {
+      "ruleId": "npm-publish-without-provenance-001",
+      "file": ".github/workflows/release.yml"
+    },
+    "97a773fbbb70c4c5": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "agent.md"
+    },
+    "63b41e0d660247b8": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "agent.md"
+    },
+    "8841a4c6a355e4cf": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "architecture.md"
+    },
+    "f8434156e2cfd42b": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "architecture.md"
+    },
+    "f0616a3d78fddab2": {
+      "ruleId": "command-injection-js-001",
+      "file": "bin/agent-security.js"
+    },
+    "28564336ec3281b4": {
+      "ruleId": "command-injection-js-001",
+      "file": "bin/agent-security.js"
+    },
+    "80c7c1f5833040ff": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "cli/scan.ts"
+    },
+    "1f10ab899607ed65": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "CONTRIBUTING.md"
+    },
+    "3abd9b61002d8937": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "core/scan-session.ts"
+    },
+    "5d2fe8b682e9380f": {
+      "ruleId": "graph-query-injection-001",
+      "file": "core/walker.ts"
+    },
+    "9e09e8132d77a13d": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "docs/benchmarks.md"
+    },
+    "b9bffe258f389d6b": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "docs/benchmarks.md"
+    },
+    "684614a75def2ebe": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "docs/benchmarks.md"
+    },
+    "92bb67ce99f4c42d": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "docs/benchmarks.md"
+    },
+    "9aa314c629bb0abc": {
+      "ruleId": "hardcoded-llm-key-001",
+      "file": "docs/monitor/cli.md"
+    },
+    "0483fe8330ebed7b": {
+      "ruleId": "agent-loop-budget-missing-001",
+      "file": "engine/loader.ts"
+    },
+    "0eb3ae6e31a81700": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "engine/loader.ts"
+    },
+    "89330a80e36f1666": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "engine/loader.ts"
+    },
+    "51dc01fa41c21744": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "engine/loader.ts"
+    },
+    "a70b18490dd81c2c": {
+      "ruleId": "missing-destructive-action-confirmation-001",
+      "file": "engine/loader.ts"
+    },
+    "28394e81144af243": {
+      "ruleId": "agent-loop-budget-missing-001",
+      "file": "engine/test-runner.ts"
+    },
+    "5e597b301771d596": {
+      "ruleId": "tool-ssrf-001",
+      "file": "make-fixtures.sh"
+    },
+    "72845cf33c248862": {
+      "ruleId": "tool-ssrf-001",
+      "file": "make-fixtures.sh"
+    },
+    "a7563bde0d677a3a": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "matchers/regex.ts"
+    },
+    "c1a851987bae469f": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "matchers/structured.ts"
+    },
+    "ce54ef5a54d2cf63": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "matchers/unicode.ts"
+    },
+    "a9e811aaeeb9dae7": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "matchers/window.ts"
+    },
+    "1f111bedae7534cc": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/resources/coverage-resource.ts"
+    },
+    "1d602cca8ce19447": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/resources/docs-resource.ts"
+    },
+    "3a6066eda88a9ac0": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/resources/rules-resource.ts"
+    },
+    "d5589d9deb099179": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/resources/rules-resource.ts"
+    },
+    "5c7d511e53499b60": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/server.ts"
+    },
+    "0847da4801255f0b": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/server.ts"
+    },
+    "ba8b373ff33173c1": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "c5bed7d92f716db1": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/server.ts"
+    },
+    "5757587938be776c": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/server.ts"
+    },
+    "c0b5b67dccc89162": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/server.ts"
+    },
+    "6f35a42152069da4": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "06dda7abd44a4be3": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/server.ts"
+    },
+    "ad4c57714fb880ec": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/server.ts"
+    },
+    "6678e820a65b1101": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/server.ts"
+    },
+    "4b3516720e193a50": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "6ca9929e6565e49c": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/server.ts"
+    },
+    "34b0068b2b7b2e0d": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/server.ts"
+    },
+    "613326ca7e44cca0": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/server.ts"
+    },
+    "8661be6ca645cb3e": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "bf456da13b47e34b": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/server.ts"
+    },
+    "673a687510292a22": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/server.ts"
+    },
+    "e39eedceb697063e": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/server.ts"
+    },
+    "d7f2ad825cdf67d8": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "65547ffbc3af9083": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/server.ts"
+    },
+    "233df5a86dcfd136": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/server.ts"
+    },
+    "be7698d38097bb87": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "eacd970634f97ba8": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "2518d9c325412302": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "fb72256391bb5596": {
+      "ruleId": "missing-privacy-notice-001",
+      "file": "mcp/server.ts"
+    },
+    "22b706d01e56ceee": {
+      "ruleId": "indirect-tool-injection-001",
+      "file": "mcp/tools/common.ts"
+    },
+    "cf3ea84435ac207f": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/common.ts"
+    },
+    "4131690eee0c83d5": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/get-rule.ts"
+    },
+    "3c859539b4042e82": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "mcp/tools/inspect-runtime-event.ts"
+    },
+    "4785af78f067b48e": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "mcp/tools/inspect-runtime-event.ts"
+    },
+    "3cd44c2b54777d0f": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "mcp/tools/inspect-runtime-event.ts"
+    },
+    "b84d641bd95dc9a6": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/inspect-runtime-event.ts"
+    },
+    "d30d985039bc0d55": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/list-rules.ts"
+    },
+    "686d9921c88fab12": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/validate-rules.ts"
+    },
+    "16ffa337e383a700": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "mcp/tools/version.ts"
+    },
+    "e3f65f372ecfc6a5": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "monitor/manifest-drift.ts"
+    },
+    "375c22c026e60e32": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "monitor/manifest-drift.ts"
+    },
+    "92f77f5d1f1743d6": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "monitor/manifest-drift.ts"
+    },
+    "80de3fdfd83f93c0": {
+      "ruleId": "missing-consent-collection-001",
+      "file": "monitor/validators.ts"
+    },
+    "fb3e2f2abc1aa097": {
+      "ruleId": "unrestricted-pii-api-001",
+      "file": "monitor/validators.ts"
+    },
+    "944204929f356295": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "reporters/json.ts"
+    },
+    "913f1d4d8575c3bd": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "reporters/sarif.ts"
+    },
+    "1aeb090292f69987": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "adb389b1c5912342": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "f8deede68ef6a43c": {
+      "ruleId": "excessive-tool-permissions-001",
+      "file": "requirements.md"
+    },
+    "0488b56dc8027a69": {
+      "ruleId": "tool-ssrf-001",
+      "file": "requirements.md"
+    },
+    "b21dfbae5705597c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "9b6d7aaaf38514fd": {
+      "ruleId": "unsafe-server-instructions-001",
+      "file": "requirements.md"
+    },
+    "6e427b084594698c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "b4ab09da64955f00": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "5fb0efe4a1ea8986": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "requirements.md"
+    },
+    "2f2f3f843e94de00": {
+      "ruleId": "tool-description-prompt-injection-001",
+      "file": "rules/agent-config/instruction-file-override-phrase-001.yaml"
+    },
+    "174deb8a3f251836": {
+      "ruleId": "unsafe-server-instructions-001",
+      "file": "rules/agent-config/instruction-file-override-phrase-001.yaml"
+    },
+    "38ad42681750af7c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/agent-configuration/agent-config-tampering-001.yaml"
+    },
+    "505330b31488ba5f": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/agent-configuration/agent-config-tampering-001.yaml"
+    },
+    "1d74d7c632c7f85c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/agent-manipulation/cross-agent/unvalidated-tool-args-001.yaml"
+    },
+    "5d5426312b1e6cd6": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "rules/agent-threats/data-poisoning/vector-isolation/rag-retrieval-access-control-001.yaml"
+    },
+    "163840f498869942": {
+      "ruleId": "i2p-endpoint-001",
+      "file": "rules/agent-threats/model-abuse/darknet-control/i2p-endpoint-001.yaml"
+    },
+    "28e71581511f6c1d": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/agent-threats/model-abuse/darknet-control/i2p-endpoint-001.yaml"
+    },
+    "4b7e786e44cecd49": {
+      "ruleId": "onion-callback-endpoint-001",
+      "file": "rules/agent-threats/model-abuse/darknet-control/onion-callback-endpoint-001.yaml"
+    },
+    "5dd4370f45c8b5cb": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-abuse/malware-issues/unrestricted-code-exec-001.yaml"
+    },
+    "a949d43598c94aa4": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-abuse/malware-issues/unrestricted-code-exec-001.yaml"
+    },
+    "41826bbb814ef7c4": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-abuse/malware-issues/unvalidated-agent-write-001.yaml"
+    },
+    "9f7199590a410a95": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/mcp-security/mcp-tool-command-injection-001.yaml"
+    },
+    "38bf2fedf52bbd39": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/mcp-security/mcp-tool-command-injection-001.yaml"
+    },
+    "ee53a79e10fe0735": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/mcp-security/mcp-tool-command-injection-001.yaml"
+    },
+    "aa82e5d0a09c39ff": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-audit-logging-001.yaml"
+    },
+    "dc428e8662aeb3e0": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-audit-logging-001.yaml"
+    },
+    "3993c063a2c51f3c": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-audit-logging-001.yaml"
+    },
+    "4360c00140bc33b7": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-arg-validation-001.yaml"
+    },
+    "1f03161943c1fd44": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-arg-validation-001.yaml"
+    },
+    "f6948625595ba304": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-arg-validation-001.yaml"
+    },
+    "4b690165cd8ce937": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-auth-001.yaml"
+    },
+    "23b6a467425026e1": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-auth-001.yaml"
+    },
+    "48e22e09426274e4": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-auth-001.yaml"
+    },
+    "be20eb7f6ff67ed1": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-rate-limiting-001.yaml"
+    },
+    "9c3e5b3e72d322bf": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-rate-limiting-001.yaml"
+    },
+    "eff5dc6b9898c2bd": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/model-security/mcp-security/missing-tool-rate-limiting-001.yaml"
+    },
+    "4268143154769c5c": {
+      "ruleId": "unbounded-tool-output-001",
+      "file": "rules/agent-threats/model-security/mcp-security/unbounded-tool-output-001.yaml"
+    },
+    "a4d1e129aa671134": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/mcp-security/unrestricted-shell-exec-001.yaml"
+    },
+    "74c51880d2b337bf": {
+      "ruleId": "hardcoded-llm-key-001",
+      "file": "rules/agent-threats/model-security/model-behavior/hardcoded-llm-key-001.yaml"
+    },
+    "99a0529e793d06c5": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-behavior/hardcoded-llm-key-001.yaml"
+    },
+    "480fa4032a65c8ee": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-catch-issue/agent-loop-budget-missing-001.yaml"
+    },
+    "c05a03f84f329b0c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-catch-issue/missing-output-validation-001.yaml"
+    },
+    "cc5cb93f17fab559": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-catch-issue/permissive-mcp-grant-001.yaml"
+    },
+    "23ca12b6d608bf02": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-catch-issue/permissive-mcp-grant-001.yaml"
+    },
+    "e44f36d1408ca854": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-provenance/model-integrity-verification-001.yaml"
+    },
+    "97529849478096fc": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/model-security/model-provenance/model-integrity-verification-001.yaml"
+    },
+    "ffea0c4f25dc376e": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "9df05b223cd077c9": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "d5174f86a9054d1c": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "a6400d1560375d7d": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "eb9d1f858f9f1997": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "a687b42113b6b327": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "590c8ddf8be78330": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "2045a6141b0bf48c": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "3b34cf058b3ff3e3": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "b8b189981666d1af": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "74a799c7368109fb": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "9a64108b13eb6b4e": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "e7e0c3bb169efd58": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "d83f5e41ee644fe8": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "00e2434c296ff27c": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "6173be1e37e5bd24": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "9ea634b7d883ab62": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "ab24773cf78c8e24": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "3ea15fc1f368e5dd": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "09b991763aa87507": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "5e544fcc93d6cef1": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/sensitive-data/agent-credential-exposure-001.yaml"
+    },
+    "43dbd9b56a39448c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/agent-threats/sensitive-data/embedding-sensitive-data-001.yaml"
+    },
+    "d94364233b40fc33": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "7bdeaa220d7e5923": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "208e038c3be226a5": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "049f9e72768ba7e5": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "ab8da0c988668979": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "f9ddd3f3a689039e": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "64c53b1c64b7a231": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "a1198b4b5fd6ed85": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "d2cff5ec6c9734ec": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "e0cd2296ad4ba8ed": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "24faa3bc325c89b5": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "74ed4cd5e219593f": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "dd2937d47e88b934": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "79dd62261fac071e": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "7dfb7626172cfe73": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "006b6cecd172c8c2": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "8500a51f157bc753": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "5826cf2c73c99ddd": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "16303706666ab6e6": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "08ec74e5c01a7a89": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "da5a83099abce97e": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-poisoning-001.yaml"
+    },
+    "44881ef96be0bf25": {
+      "ruleId": "tool-schema-drift-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-schema-drift-001.yaml"
+    },
+    "27bf7ce93651f61f": {
+      "ruleId": "tool-schema-drift-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-schema-drift-001.yaml"
+    },
+    "72c552b16bb5ef7a": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-schema-drift-001.yaml"
+    },
+    "b74fed27be0b039b": {
+      "ruleId": "tool-schema-drift-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-schema-drift-001.yaml"
+    },
+    "704c2620106330b6": {
+      "ruleId": "tool-schema-drift-001",
+      "file": "rules/agent-threats/supply-chain/tool-integrity/tool-schema-drift-001.yaml"
+    },
+    "d37d9894f4b53b5e": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/aliases.json"
+    },
+    "d8196fc34e291533": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/cors/wildcard-cors-go-001.yaml"
+    },
+    "9d57d978a3992f3d": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/cors/wildcard-cors-php-001.yaml"
+    },
+    "46203ade56be094b": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/cors/wildcard-cors-php-001.yaml"
+    },
+    "9c9c4da53ce2d5d4": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/cryptography/weak-cipher-py-001.yaml"
+    },
+    "dc7199e243625eda": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/cryptography/weak-cipher-py-001.yaml"
+    },
+    "193c66e1c4ec0b61": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/command-injection-js-001.yaml"
+    },
+    "0a3cbacb8842df75": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/command-injection-js-001.yaml"
+    },
+    "11d1224f18c970c0": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/command-injection-py-001.yaml"
+    },
+    "4f27ee7b350bb372": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/command-injection-py-001.yaml"
+    },
+    "20d1c69bfd0e782d": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-cs-001.yaml"
+    },
+    "9291683fb88a64fc": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-cs-001.yaml"
+    },
+    "0cba01e995b31af3": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-cs-001.yaml"
+    },
+    "1348b3d695552f5c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-go-001.yaml"
+    },
+    "c4174b36202a95f0": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-go-001.yaml"
+    },
+    "3f948b588fd296de": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-java-001.yaml"
+    },
+    "326e66dc95366518": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-java-001.yaml"
+    },
+    "139ff5b3c503e1f6": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-js-001.yaml"
+    },
+    "f2e4088e188ad98b": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-js-001.yaml"
+    },
+    "279d2714f3805c47": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-php-001.yaml"
+    },
+    "603f354e4c2233ea": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-php-001.yaml"
+    },
+    "7d0a0f6b2d79fdcb": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-py-001.yaml"
+    },
+    "5f6c70ead217c22c": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-py-001.yaml"
+    },
+    "924a9e03a691805f": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-rs-001.yaml"
+    },
+    "dd32f691bf1fc81e": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "rules/appsec/injection/sql-injection-rs-001.yaml"
+    },
+    "f98f5d1bfcc0b04e": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/logging/pii-in-logs-go-001.yaml"
+    },
+    "8747829ed82d7968": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/logging/pii-in-logs-js-001.yaml"
+    },
+    "f53b343bf715f5fb": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/logging/pii-in-logs-php-001.yaml"
+    },
+    "12dae9a8f2a14fcd": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/logging/pii-in-logs-py-001.yaml"
+    },
+    "b3abb8c827ab3cd1": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/logging/pii-pattern-001.yaml"
+    },
+    "4f2bcfc6e9da5bae": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/pdpa/pii-sent-to-third-party-001.yaml"
+    },
+    "9ad115b07f6dd21c": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/nextjs-exposed-env-001.yaml"
+    },
+    "7e454557c4482e10": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/nextjs-exposed-env-001.yaml"
+    },
+    "4baf90d85c9b07f1": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "64434bf471b510ab": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "9c261b6d5d3c94b9": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "9ce6098ceefa1867": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "37b37f88ade848e6": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "8dfc1c6c7e22150e": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "202e7e591ff93de3": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "079642527d875e3f": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "475e7d889a188259": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-assignment-001.yaml"
+    },
+    "c8762720afe29e5a": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "f1cd16e9085e561f": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "88b917dc2a55151b": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "2f1a84b1017b67be": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "2fca11939276d69d": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "a7ab912885ed0147": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "e9a835c242a097ba": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "c30bc57f209f7f0c": {
+      "ruleId": "secret-assignment-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "217882e174fbe719": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "ffc10980f646000b": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "rules/appsec/secrets-management/secret-provider-prefix-001.yaml"
+    },
+    "4c7097a2e15cb5c6": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/ssrf/ssrf-pattern-go-001.yaml"
+    },
+    "9114b484b9096a3c": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/ssrf/ssrf-pattern-go-001.yaml"
+    },
+    "1f7812f775cb503b": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/ssrf/ssrf-pattern-go-001.yaml"
+    },
+    "bccb7dc5cc20d8d1": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/ssrf/ssrf-pattern-go-001.yaml"
+    },
+    "4374ca963f54de39": {
+      "ruleId": "tool-ssrf-001",
+      "file": "rules/appsec/ssrf/ssrf-pattern-js-001.yaml"
+    },
+    "635d67457c036a8d": {
+      "ruleId": "pii-pattern-001",
+      "file": "rules/runtime/pii-leakage-in-output-001.yaml"
+    },
+    "5fcf800f0c277dd1": {
+      "ruleId": "agent-loop-budget-missing-001",
+      "file": "scripts/build-assets.js"
+    },
+    "38c70dbb8df6624b": {
+      "ruleId": "agent-loop-budget-missing-001",
+      "file": "scripts/gen-coverage-doc.js"
+    },
+    "d11f96c369d916af": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "scripts/mcp-package-smoke.js"
+    },
+    "d0eabc2f65004e65": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "scripts/mcp-package-smoke.js"
+    },
+    "8d1798d4d31df049": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "scripts/mcp-package-smoke.js"
+    },
+    "ce938ecd7430882e": {
+      "ruleId": "agent-loop-budget-missing-001",
+      "file": "scripts/migrate-owasp-2025.js"
+    },
+    "8e9568021a05cc66": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/m4-matchers-and-monitor.test.js"
+    },
+    "bab8fea5dc26c3e4": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/m4-matchers-and-monitor.test.js"
+    },
+    "361912545760408b": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/m4-matchers-and-monitor.test.js"
+    },
+    "ac5e2ae3df710346": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/m5-integration.test.js"
+    },
+    "23960a375341c548": {
+      "ruleId": "secret-assignment-001",
+      "file": "tests/m5-integration.test.js"
+    },
+    "0fe93ff31de8294e": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "tests/m5-integration.test.js"
+    },
+    "c09e12b9aa039606": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "tests/m5-integration.test.js"
+    },
+    "ce80b47266eac70f": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "tests/m5-integration.test.js"
+    },
+    "ae71948eba5ea208": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp.test.js"
+    },
+    "21c42093982c04e7": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp.test.js"
+    },
+    "b36905c1d6ccfe1c": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp.test.js"
+    },
+    "4be7f4823d26391a": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/contract.test.js"
+    },
+    "7601235affcc135a": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/contract.test.js"
+    },
+    "cc9afce2e74c9e70": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/contract.test.js"
+    },
+    "20bc8895b765d7e4": {
+      "ruleId": "secret-assignment-001",
+      "file": "tests/mcp/timeout.test.js"
+    },
+    "075482e7cf4ae083": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "7125fcdc70e04900": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "8530a7838f42f23c": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "08a5cb1e0609b7c5": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "845382cdf944a01f": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "b09d152d6ef93153": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "ad19c87eb08a31ec": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "2bc9eb17ce8c013b": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "2ba26054f4686c6b": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "686da1218add8217": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "c9f3f4e0bc2d6066": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "050cd3da47274fc8": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "acf173a316bfb97d": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "56edab0e333e34a9": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "5692eddfa82b85ea": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "208f23ab759f806a": {
+      "ruleId": "missing-audit-logging-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "b14f0225c01d0e04": {
+      "ruleId": "missing-tool-auth-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "d786cb079890f243": {
+      "ruleId": "missing-tool-rate-limiting-001",
+      "file": "tests/mcp/validation.test.js"
+    },
+    "eb06670d0bfa4f1a": {
+      "ruleId": "hardcoded-llm-key-001",
+      "file": "tests/monitor.test.js"
+    },
+    "84a08f095c4a5ff7": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/monitor.test.js"
+    },
+    "9e93506aca15d735": {
+      "ruleId": "secret-provider-prefix-001",
+      "file": "tests/network-isolation.test.js"
+    },
+    "02a824159c5f7785": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/network-isolation.test.js"
+    },
+    "e1273cda6e3b3570": {
+      "ruleId": "pii-pattern-001",
+      "file": "tests/profiles-and-mappings.test.js"
+    },
+    "581423da421ee597": {
+      "ruleId": "secret-assignment-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "71e1714586f90b83": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "682bf999b9b16ae0": {
+      "ruleId": "unrestricted-code-exec-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "ef63bd6b0f5c19f3": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "9521600881fec3bc": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "7c9ea1683556a871": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/properties/priority.property.test.js"
+    },
+    "9b4246aa667d7bf4": {
+      "ruleId": "sql-injection-js-001",
+      "file": "tests/properties/priority.property.test.js"
+    }
+  }
+}

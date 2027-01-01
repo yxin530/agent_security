@@ -1,0 +1,9 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "sql-injection-java-001",
+      "file": "App.java"
+    }
+  ]
+}

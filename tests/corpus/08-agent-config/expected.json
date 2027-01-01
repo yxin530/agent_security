@@ -1,0 +1,21 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "mcp-config-unpinned-server-001",
+      "file": ".mcp.json"
+    },
+    {
+      "ruleId": "mcp-config-auto-approve-001",
+      "file": ".mcp.json"
+    },
+    {
+      "ruleId": "agent-hook-command-001",
+      "file": ".claude/settings.json"
+    },
+    {
+      "ruleId": "instruction-file-hidden-unicode-001",
+      "file": "CLAUDE.md"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # PDPA mapping notes
 
+**Last checked against commencement status:** 2027-01-01 (Amendment Act 2024 staged commencement: verify Gazette notification for your deployment date; Sections 12A data portability and 12B mandatory breach notification were enacted under the Personal Data Protection (Amendment) Act 2024 with phased commencement).
+
 This file records the sources used by rules that carry a `maps_to.pdpa` value. It is not legal advice. Rule findings are security review signals and do not establish that a legal breach occurred.
 
 ## Sources

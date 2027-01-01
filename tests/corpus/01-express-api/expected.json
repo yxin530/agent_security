@@ -1,0 +1,21 @@
+{
+  "profile": "default",
+  "expected": [
+    {
+      "ruleId": "secret-assignment-001",
+      "file": "routes.ts"
+    },
+    {
+      "ruleId": "sql-injection-js-001",
+      "file": "routes.ts"
+    },
+    {
+      "ruleId": "xss-reflected-js-001",
+      "file": "routes.ts"
+    },
+    {
+      "ruleId": "broken-object-level-authz-001",
+      "file": "routes.ts"
+    }
+  ]
+}

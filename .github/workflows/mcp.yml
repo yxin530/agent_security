@@ -1,4 +1,5 @@
 name: MCP tests
+
 on:
   pull_request:
     paths:
@@ -8,12 +9,18 @@ on:
       - 'rules/agent-threats/model-security/**'
       - 'tests/mcp/**'
       - 'tests/mcp.test.js'
+
+permissions:
+  contents: read
+
 jobs:
   mcp:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+      - uses: actions/setup-node@39370e3970a6d050c480ffad5ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: 22
           cache: npm
